@@ -2,57 +2,57 @@
 
 ## Purpose
 
-Permite elegir con qué agente, modelo y nivel de esfuerzo se hace cada fase del ciclo, para poder redactar con uno, revisar con otro y desarrollar con un tercero.
+Lets the person choose which agent, model and effort level does each phase of the cycle, so they can draft with one, review with another and develop with a third.
 
 ## ADDED Requirements
 
-### Requirement: Modelo por fase
-La persona SHALL poder elegir agente, modelo y esfuerzo para cada fase: Redactar, Corregir, Revisar, Implementar y Comparar. La elección SHALL conservarse para todos los proyectos y sesiones.
+### Requirement: Model per phase
+The person SHALL be able to choose an agent, model and effort for each phase: Draft, Fix, Review, Implement and Compare. The choice SHALL persist across all projects and sessions.
 
-#### Scenario: Redactar con uno y desarrollar con otro
-- **WHEN** la persona elige Claude con Opus para Redactar y Codex con esfuerzo alto para Implementar
-- **THEN** cada fase abre su agente con el modelo y el esfuerzo elegidos
+#### Scenario: Draft with one and develop with another
+- **WHEN** the person chooses Claude with Opus for Draft and Codex with high effort for Implement
+- **THEN** each phase opens its agent with the chosen model and effort
 
-#### Scenario: Sin elegir nada
-- **WHEN** la persona no ha cambiado ninguna fase
-- **THEN** Redactar e Implementar usan Claude con su modelo por defecto, Revisar usa Claude con Sonnet, Corregir usa lo mismo que Redactar y Comparar lo mismo que Revisar
+#### Scenario: Nothing chosen
+- **WHEN** the person has not changed any phase
+- **THEN** Draft and Implement use Claude with its default model, Review uses Claude with Sonnet, Fix uses the same as Draft and Compare the same as Review
 
-#### Scenario: Reinicio
-- **WHEN** Orca se cierra y se vuelve a abrir
-- **THEN** cada fase conserva su elección
+#### Scenario: Restart
+- **WHEN** Orca is closed and reopened
+- **THEN** each phase keeps its choice
 
-### Requirement: Opciones disponibles
-El panel SHALL ofrecer los agentes instalados y los modelos y esfuerzos que Orca informa para cada uno. En Revisar y Comparar SHALL ofrecer solo las CLI revisoras admitidas.
+### Requirement: Available options
+The panel SHALL offer the installed agents and the models and efforts Orca reports for each one. In Review and Compare it SHALL offer only the admitted reviewer CLIs.
 
-#### Scenario: Agente sin lista de modelos
-- **WHEN** Orca no puede listar los modelos de un agente
-- **THEN** el panel ofrece su modelo por defecto y escribir el identificador de otro
+#### Scenario: Agent without a model list
+- **WHEN** Orca cannot list an agent's models
+- **THEN** the panel offers its default model and typing another one's id
 
-#### Scenario: Modelo sin niveles de esfuerzo
-- **WHEN** el modelo elegido no informa de niveles de esfuerzo
-- **THEN** el panel no ofrece elegir esfuerzo
+#### Scenario: Model without effort levels
+- **WHEN** the chosen model reports no effort levels
+- **THEN** the panel does not offer an effort choice
 
-#### Scenario: Revisar con un agente no admitido
-- **WHEN** la persona configura Revisar y tiene instalado OpenCode
-- **THEN** OpenCode no aparece y el panel explica que los revisores necesitan una CLI con aislamiento comprobado
+#### Scenario: Review with an agent that is not admitted
+- **WHEN** the person configures Review and has OpenCode installed
+- **THEN** OpenCode does not appear and the panel explains that reviewers need a CLI with verified isolation
 
-### Requirement: Cambio para una sola ejecución
-Antes de lanzar una fase, el panel SHALL mostrar el agente, el modelo y el esfuerzo que se usarán, y SHALL permitir cambiarlos solo para esa ejecución.
+### Requirement: Change for a single run
+Before launching a phase, the panel SHALL show the agent, model and effort that will be used, and SHALL allow changing them for that run only.
 
-#### Scenario: Implementar una vez con otro modelo
-- **WHEN** la persona cambia el modelo junto al botón Implementar y lo pulsa
-- **THEN** ese agente usa el modelo indicado y la elección guardada no cambia
+#### Scenario: Implement once with another model
+- **WHEN** the person changes the model next to the Implement button and presses it
+- **THEN** that agent uses the given model and the saved choice does not change
 
-### Requirement: Modelo que ya no existe
-El plugin SHALL NOT sustituir por su cuenta un agente o modelo elegido que ya no está disponible.
+### Requirement: Model that no longer exists
+The plugin SHALL NOT replace on its own a chosen agent or model that is no longer available.
 
-#### Scenario: Modelo retirado
-- **WHEN** el modelo guardado para Implementar ya no figura entre los que informa Orca
-- **THEN** no se lanza el agente y el panel pide elegir otro
+#### Scenario: Retired model
+- **WHEN** the model saved for Implement is no longer among those Orca reports
+- **THEN** the agent is not launched and the panel asks to choose another
 
-### Requirement: Constancia del modelo usado
-El plugin SHALL guardar y mostrar con qué agente, modelo y esfuerzo se hizo cada ronda, cada comparación y cada encargo.
+### Requirement: Record of the model used
+The plugin SHALL store and show which agent, model and effort each round, comparison and job was done with.
 
-#### Scenario: Consultar una ronda anterior
-- **WHEN** la persona abre una ronda hecha con otro modelo
-- **THEN** el panel muestra el modelo de esa ronda y no el elegido ahora
+#### Scenario: Look at an earlier round
+- **WHEN** the person opens a round done with another model
+- **THEN** the panel shows that round's model and not the one chosen now

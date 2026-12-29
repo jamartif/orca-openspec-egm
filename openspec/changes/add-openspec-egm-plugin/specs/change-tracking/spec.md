@@ -2,73 +2,73 @@
 
 ## Purpose
 
-Muestra de un vistazo en qué punto está cada cambio de OpenSpec del espacio de trabajo enfocado y cuál es el siguiente paso.
+Shows at a glance where each OpenSpec change of the focused workspace stands and what the next step is.
 
 ## ADDED Requirements
 
-### Requirement: Lista de cambios
-El panel SHALL mostrar los cambios activos del espacio de trabajo enfocado con su nombre, su etapa, el progreso de sus tareas y los hallazgos pendientes de decidir.
+### Requirement: List of changes
+The panel SHALL show the active changes of the focused workspace with their name, stage, task progress and findings pending a decision.
 
-#### Scenario: Cambiar de espacio de trabajo
-- **WHEN** la persona enfoca otro espacio de trabajo local
-- **THEN** el panel muestra los cambios de ese espacio y ninguno del anterior
+#### Scenario: Switching workspace
+- **WHEN** the person focuses another local workspace
+- **THEN** the panel shows that workspace's changes and none from the previous one
 
-#### Scenario: Sin cambios activos
-- **WHEN** el proyecto no tiene cambios activos
-- **THEN** el panel ofrece crear uno
+#### Scenario: No active changes
+- **WHEN** the project has no active changes
+- **THEN** the panel offers to create one
 
-#### Scenario: Archivo modificado fuera del plugin
-- **WHEN** un agente o la persona modifica un archivo de un cambio con el panel abierto
-- **THEN** la etapa y el progreso se actualizan en 5 segundos o menos, sin recargar el panel
+#### Scenario: File modified outside the plugin
+- **WHEN** an agent or the person modifies a file of a change with the panel open
+- **THEN** the stage and progress update within 5 seconds, without reloading the panel
 
-### Requirement: Etapa deducida
-El plugin SHALL deducir la etapa de cada cambio de los archivos, las rondas de revisión y la aprobación vigentes. Las etapas son: Redacción, Por revisar, Revisando, Por decidir, Por corregir, Por aprobar, Aprobado, Implementando y Listo para archivar.
+### Requirement: Derived stage
+The plugin SHALL derive each change's stage from the current files, review rounds and approval. The stages are: Drafting, To review, Reviewing, To decide, To fix, To approve, Approved, Implementing and Ready to archive.
 
-#### Scenario: Plan incompleto
-- **WHEN** falta alguno de los artefactos que OpenSpec exige para implementar
-- **THEN** la etapa es Redacción
+#### Scenario: Incomplete plan
+- **WHEN** any of the artifacts OpenSpec requires for implementation is missing
+- **THEN** the stage is Drafting
 
-#### Scenario: Plan completo sin revisar
-- **WHEN** el plan está completo y ninguna ronda corresponde a su contenido actual
-- **THEN** la etapa es Por revisar
+#### Scenario: Complete plan not reviewed
+- **WHEN** the plan is complete and no round matches its current content
+- **THEN** the stage is To review
 
-#### Scenario: Hallazgos aceptados
-- **WHEN** todos los hallazgos verificados de la ronda vigente tienen decisión y al menos uno está aceptado
-- **THEN** la etapa es Por corregir
+#### Scenario: Accepted findings
+- **WHEN** all verified findings of the current round have a decision and at least one is accepted
+- **THEN** the stage is To fix
 
-#### Scenario: Tareas marcadas sin aprobación vigente
-- **WHEN** hay tareas marcadas y el contenido del plan no coincide con el aprobado
-- **THEN** la etapa es la que corresponde a su revisión y el panel avisa de que se está implementando sin aprobación vigente
+#### Scenario: Checked tasks without a current approval
+- **WHEN** there are checked tasks and the plan content does not match the approved one
+- **THEN** the stage is the one that corresponds to its review and the panel warns that work is being implemented without a current approval
 
-### Requirement: Siguiente acción
-El panel SHALL destacar como máximo una acción principal por cambio, la que corresponde a su etapa, y SHALL permitir abrir cualquiera de sus archivos en el editor de Orca.
+### Requirement: Next action
+The panel SHALL highlight at most one main action per change, the one for its stage, and SHALL let the person open any of its files in Orca's editor.
 
-#### Scenario: Cambio aprobado
-- **WHEN** la etapa es Aprobado
-- **THEN** la acción principal es Implementar
+#### Scenario: Approved change
+- **WHEN** the stage is Approved
+- **THEN** the main action is Implement
 
-#### Scenario: Redacción interrumpida
-- **WHEN** la etapa es Redacción y ningún agente del cambio está trabajando
-- **THEN** la acción principal es continuar la redacción sobre los archivos existentes
+#### Scenario: Interrupted drafting
+- **WHEN** the stage is Drafting and no agent of the change is working
+- **THEN** the main action is to continue drafting on the existing files
 
-#### Scenario: Acción en curso
-- **WHEN** un agente del cambio está trabajando
-- **THEN** la acción principal es ir a su terminal
+#### Scenario: Action in progress
+- **WHEN** an agent of the change is working
+- **THEN** the main action is to go to its terminal
 
-### Requirement: Aviso de decisiones pendientes
-La barra de estado SHALL mostrar cuántos cambios del espacio de trabajo enfocado esperan una decisión de la persona, es decir, los que están en Por decidir o Por aprobar. El plugin SHALL notificar cuando termine una ronda de revisión o una comparación con el código.
+### Requirement: Pending decisions notice
+The status bar SHALL show how many changes of the focused workspace await a decision from the person, that is, those in To decide or To approve. The plugin SHALL notify when a review round or a comparison with the code finishes.
 
-#### Scenario: Termina una ronda
-- **WHEN** acaba una ronda con hallazgos sin decidir
-- **THEN** la persona recibe una notificación con el nombre del cambio y el número de hallazgos, y la barra de estado lo cuenta
+#### Scenario: A round finishes
+- **WHEN** a round ends with undecided findings
+- **THEN** the person gets a notification with the change name and the number of findings, and the status bar counts it
 
-#### Scenario: Nada pendiente
-- **WHEN** ningún cambio espera una decisión
-- **THEN** el elemento de la barra de estado no muestra número
+#### Scenario: Nothing pending
+- **WHEN** no change awaits a decision
+- **THEN** the status bar item shows no number
 
-### Requirement: Idioma
-La interfaz SHALL mostrarse en español cuando Orca está en español y en inglés en cualquier otro idioma. La barra de estado y las notificaciones SHALL usar el último idioma conocido por el panel, e inglés hasta que el panel se abra por primera vez.
+### Requirement: Language
+The interface SHALL be shown in Spanish when Orca is in Spanish and in English for any other language. The status bar and notifications SHALL use the last language known to the panel, and English until the panel is opened for the first time.
 
-#### Scenario: Orca en francés
-- **WHEN** el idioma de Orca es francés
-- **THEN** el panel se muestra en inglés
+#### Scenario: Orca in French
+- **WHEN** Orca's language is French
+- **THEN** the panel is shown in English

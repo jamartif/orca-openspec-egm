@@ -30,7 +30,7 @@ function base(overrides: Partial<StageInput> = {}): StageInput {
   };
 }
 
-// Row 1: Borrador / Redacción
+// Row 1: Drafting
 test('row drafting: an artifact not done or skipped', () => {
   for (const id of ['proposal', 'specs', 'design', 'tasks']) {
     const artifacts = completeArtifacts.map((artifact) =>
@@ -63,7 +63,7 @@ test('row drafting accepts specs skipped when the rest is done', () => {
   assert.equal(result.stage, 'to_approve');
 });
 
-// Row 2: Revisando
+// Row 2: Reviewing
 test('row reviewing: a round is running', () => {
   const result = computeStage(
     base({
@@ -79,7 +79,7 @@ test('row reviewing: a round is running', () => {
   assert.equal(result.action, 'view_progress');
 });
 
-// Row 3: Listo para archivar
+// Row 3: Ready to archive
 test('row ready_to_archive: current approval and all tasks marked', () => {
   const result = computeStage(
     base({
@@ -92,7 +92,7 @@ test('row ready_to_archive: current approval and all tasks marked', () => {
   assert.deepEqual(result.warnings, []);
 });
 
-// Row 4: Implementando
+// Row 4: Implementing
 test('row implementing: current approval with some task marked', () => {
   const result = computeStage(
     base({
@@ -116,14 +116,14 @@ test('row implementing: current approval and implementer working', () => {
   assert.equal(result.action, 'focus_terminal');
 });
 
-// Row 5: Aprobado
+// Row 5: Approved
 test('row approved: current approval without started tasks', () => {
   const result = computeStage(base({ approvalCurrent: true }));
   assert.equal(result.stage, 'approved');
   assert.equal(result.action, 'implement');
 });
 
-// Row 6: Por corregir (approval suspended by an automatic blocker)
+// Row 6: To fix (approval suspended by an automatic blocker)
 test('row to_fix: current approval suspended by an automatic blocker', () => {
   const result = computeStage(
     base({
@@ -150,7 +150,7 @@ test('an approval suspended by automatic blockers is to_fix before to_review', (
   assert.equal(result.stage, 'to_fix');
 });
 
-// Row 7: Por revisar
+// Row 7: To review
 test('row to_review: no finished round for the current plan', () => {
   const result = computeStage(
     base({
@@ -171,14 +171,14 @@ test('row to_review: resumable interrupted or incomplete round', () => {
   assert.equal(result.action, 'resume_review');
 });
 
-// Row 8: Por decidir
+// Row 8: To decide
 test('row to_decide: pending findings count', () => {
   const result = computeStage(base({ pendingFindings: 2 }));
   assert.equal(result.stage, 'to_decide');
   assert.equal(result.action, 'view_findings');
 });
 
-// Row 9: Por corregir (accepted findings)
+// Row 9: To fix (accepted findings)
 test('row to_fix: accepted current findings', () => {
   const result = computeStage(base({ acceptedFindings: 1 }));
   assert.equal(result.stage, 'to_fix');
@@ -192,7 +192,7 @@ test('row to_fix: automatic blockers count as accepted current findings', () => 
   assert.equal(result.stage, 'to_fix');
 });
 
-// Row 10: Por aprobar
+// Row 10: To approve
 test('row to_approve: the rest', () => {
   const result = computeStage(base());
   assert.equal(result.stage, 'to_approve');

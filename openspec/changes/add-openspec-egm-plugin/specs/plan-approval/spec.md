@@ -2,100 +2,100 @@
 
 ## Purpose
 
-Deja en manos de una persona la decisión sobre cada hallazgo y sobre el plan, y asegura que lo que se implementa es exactamente lo aprobado.
+Leaves the decision on each finding and on the plan to a person, and ensures that what is implemented is exactly what was approved.
 
 ## ADDED Requirements
 
-### Requirement: Decidir hallazgos
-La persona SHALL poder aceptar o descartar cada hallazgo, y deshacer la decisión mientras el plan no cambie. Descartar un hallazgo bloqueante o importante SHALL exigir un motivo.
+### Requirement: Decide on findings
+The person SHALL be able to accept or dismiss each finding, and undo the decision while the plan does not change. Dismissing a blocker or major finding SHALL require a reason.
 
-#### Scenario: Descartar un bloqueante
-- **WHEN** la persona descarta un bloqueante de un revisor sin escribir un motivo
-- **THEN** el panel pide el motivo y no guarda la decisión
+#### Scenario: Dismiss a blocker
+- **WHEN** the person dismisses a reviewer's blocker without writing a reason
+- **THEN** the panel asks for the reason and does not save the decision
 
-#### Scenario: Bloqueante automático
-- **WHEN** el hallazgo es un bloqueante de las comprobaciones automáticas
-- **THEN** no se puede descartar y se incluye en el siguiente encargo de corrección
+#### Scenario: Automatic blocker
+- **WHEN** the finding is a blocker from the automatic checks
+- **THEN** it cannot be dismissed and is included in the next fix job
 
-#### Scenario: Ronda posterior más corta
-- **WHEN** una ronda Completa deja un bloqueante sin decidir y después termina una Rápida sobre la misma versión sin señalarlo
-- **THEN** el bloqueante sigue pendiente
+#### Scenario: Shorter later round
+- **WHEN** a Full round leaves a blocker undecided and then a Quick one finishes on the same version without raising it
+- **THEN** the blocker is still pending
 
-### Requirement: Descartes que se conservan
-Un hallazgo descartado SHALL seguir descartado en rondas posteriores cuando se repita sobre la misma cita del mismo archivo, con una gravedad igual o menor y señalado por los mismos revisores o por parte de ellos.
+### Requirement: Dismissals that persist
+A dismissed finding SHALL remain dismissed in later rounds when it is repeated on the same quote from the same file, with equal or lower severity and raised by the same reviewers or some of them.
 
-#### Scenario: Hallazgo repetido
-- **WHEN** en una ronda posterior el mismo revisor repite un hallazgo descartado, con la misma cita y gravedad
-- **THEN** aparece como ya descartado, con su motivo, y no cuenta como pendiente
+#### Scenario: Repeated finding
+- **WHEN** in a later round the same reviewer repeats a dismissed finding, with the same quote and severity
+- **THEN** it appears as already dismissed, with its reason, and does not count as pending
 
-#### Scenario: Misma cita con más gravedad
-- **WHEN** una ronda posterior señala como bloqueante una cita descartada antes como menor
-- **THEN** el hallazgo queda pendiente y muestra el motivo del descarte anterior
+#### Scenario: Same quote with higher severity
+- **WHEN** a later round raises as a blocker a quote previously dismissed as minor
+- **THEN** the finding is pending and shows the previous dismissal reason
 
-#### Scenario: Otro revisor señala la misma cita
-- **WHEN** un revisor distinto señala una cita descartada antes
-- **THEN** el hallazgo queda pendiente y muestra el motivo del descarte anterior
+#### Scenario: Another reviewer raises the same quote
+- **WHEN** a different reviewer raises a previously dismissed quote
+- **THEN** the finding is pending and shows the previous dismissal reason
 
-#### Scenario: El texto citado cambió
-- **WHEN** el texto citado se modificó y un revisor señala el texto nuevo
-- **THEN** el hallazgo aparece como nuevo
+#### Scenario: The quoted text changed
+- **WHEN** the quoted text was modified and a reviewer raises the new text
+- **THEN** the finding appears as new
 
-### Requirement: Hallazgos aceptados sin corregir
-Un hallazgo aceptado SHALL seguir por corregir mientras su cita permanezca en el plan, aunque cambien otras partes, hasta que la persona lo descarte o el mismo revisor, en una ronda terminada sobre la versión actual, deje de señalarlo.
+### Requirement: Accepted findings not yet fixed
+An accepted finding SHALL remain to be fixed while its quote stays in the plan, even if other parts change, until the person dismisses it or the same reviewer, in a finished round on the current version, stops raising it.
 
-#### Scenario: Edición ajena
-- **WHEN** el plan cambia en una línea distinta de la citada por un hallazgo aceptado
-- **THEN** el hallazgo sigue por corregir e impide aprobar
+#### Scenario: Unrelated edit
+- **WHEN** the plan changes on a line other than the one quoted by an accepted finding
+- **THEN** the finding remains to be fixed and prevents approval
 
-#### Scenario: Hallazgo aceptado sin cita verificada
-- **WHEN** la persona acepta un hallazgo no verificado y después cambia el plan
-- **THEN** el hallazgo sigue por corregir hasta que se descarte o el mismo revisor deje de señalarlo
+#### Scenario: Finding accepted without a verified quote
+- **WHEN** the person accepts a finding that is not verified and then changes the plan
+- **THEN** the finding remains to be fixed until it is dismissed or the same reviewer stops raising it
 
-#### Scenario: Texto corregido
-- **WHEN** el texto citado por un hallazgo aceptado ya no está en el plan
-- **THEN** el hallazgo deja de estar por corregir y la versión nueva queda por revisar
+#### Scenario: Fixed text
+- **WHEN** the text quoted by an accepted finding is no longer in the plan
+- **THEN** the finding no longer needs fixing and the new version is to be reviewed
 
-### Requirement: Aprobar el plan
-La persona SHALL poder aprobar un plan completo cuando no quedan hallazgos verificados sin decidir ni hallazgos aceptados sin corregir, y las comprobaciones automáticas, repetidas en ese momento, no dan bloqueantes. Ningún agente SHALL poder aprobar mediante el plugin.
+### Requirement: Approve the plan
+The person SHALL be able to approve a complete plan when there are no undecided verified findings or accepted findings left to fix, and the automatic checks, repeated at that moment, give no blockers. No agent SHALL be able to approve through the plugin.
 
-#### Scenario: Plan revisado
-- **WHEN** todos los hallazgos verificados de la ronda vigente están descartados y la persona aprueba
-- **THEN** la etapa pasa a Aprobado y queda registrado el modo de revisión y la fecha
+#### Scenario: Reviewed plan
+- **WHEN** all verified findings of the current round are dismissed and the person approves
+- **THEN** the stage becomes Approved and the review mode and date are recorded
 
-#### Scenario: Versión sin revisar
-- **WHEN** la versión actual no tiene ninguna ronda terminada y la persona elige aprobar
-- **THEN** el panel avisa de que nadie ha revisado esa versión, pide confirmación y lo deja registrado
+#### Scenario: Unreviewed version
+- **WHEN** the current version has no finished round and the person chooses to approve
+- **THEN** the panel warns that nobody has reviewed that version, asks for confirmation and records it
 
-#### Scenario: Validación fallida
-- **WHEN** la validación de OpenSpec falla al aprobar
-- **THEN** el plan no se aprueba y el panel muestra el error
+#### Scenario: Failed validation
+- **WHEN** OpenSpec validation fails when approving
+- **THEN** the plan is not approved and the panel shows the error
 
-### Requirement: Aprobación ligada al contenido
-La aprobación SHALL valer solo para el contenido exacto del plan aprobado. Marcar o desmarcar tareas SHALL NOT invalidarla.
+### Requirement: Approval tied to the content
+The approval SHALL be valid only for the exact content of the approved plan. Checking or unchecking tasks SHALL NOT invalidate it.
 
-#### Scenario: Cambia un requisito
-- **WHEN** alguien edita una especificación del cambio después de aprobarlo
-- **THEN** la etapa deja de ser Aprobado y el panel indica qué archivos cambiaron
+#### Scenario: A requirement changes
+- **WHEN** someone edits a spec of the change after approving it
+- **THEN** the stage is no longer Approved and the panel says which files changed
 
-#### Scenario: Nueva revisión de un plan aprobado
-- **WHEN** la persona lanza otra ronda o cambia una decisión sobre un plan aprobado, y confirma el aviso
-- **THEN** la aprobación se retira y hay que aprobar de nuevo
+#### Scenario: New review of an approved plan
+- **WHEN** the person starts another round or changes a decision on an approved plan, and confirms the warning
+- **THEN** the approval is withdrawn and must be given again
 
-#### Scenario: La especificación vigente cambia después de aprobar
-- **WHEN** se elimina de la especificación vigente un requisito que el plan aprobado modifica
-- **THEN** la etapa pasa a Por corregir, no se puede implementar ni archivar, y el panel muestra el motivo
+#### Scenario: The current spec changes after approval
+- **WHEN** a requirement the approved plan modifies is removed from the current spec
+- **THEN** the stage becomes To fix, the change cannot be implemented or archived, and the panel shows the reason
 
-#### Scenario: Se completa una tarea
-- **WHEN** el agente marca una tarea como hecha
-- **THEN** la aprobación sigue vigente
+#### Scenario: A task is completed
+- **WHEN** the agent checks a task as done
+- **THEN** the approval is still current
 
-### Requirement: Registro local
-El plugin SHALL guardar rondas, decisiones y aprobaciones fuera de los archivos versionados y de `openspec/`, por separado para cada árbol de trabajo.
+### Requirement: Local registry
+The plugin SHALL store rounds, decisions and approvals outside versioned files and `openspec/`, separately for each worktree.
 
-#### Scenario: Estado de Git
-- **WHEN** termina una ronda y la persona consulta `git status`
-- **THEN** no aparece ningún archivo creado por el plugin
+#### Scenario: Git status
+- **WHEN** a round finishes and the person runs `git status`
+- **THEN** no file created by the plugin appears
 
-#### Scenario: Registro dañado
-- **WHEN** un archivo del registro no se puede leer
-- **THEN** el cambio se trata como no revisado ni aprobado, el panel lo avisa y el archivo dañado se conserva
+#### Scenario: Damaged registry
+- **WHEN** a registry file cannot be read
+- **THEN** the change is treated as neither reviewed nor approved, the panel says so and the damaged file is kept

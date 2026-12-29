@@ -2,81 +2,81 @@
 
 ## Purpose
 
-Garantiza que el plugin trabaja con la versión de OpenSpec instalada mientras responda como se espera, y que se detiene con una explicación útil cuando no es así.
+Ensures that the plugin works with the installed OpenSpec version as long as it responds as expected, and that it stops with a useful explanation when it does not.
 
 ## ADDED Requirements
 
-### Requirement: Localizar OpenSpec
-El plugin SHALL usar la ruta de OpenSpec indicada en los ajustes y, si está vacía, la primera que encuentre en el `PATH` y en las carpetas habituales de instalación. SHALL rechazar un ejecutable situado dentro del repositorio.
+### Requirement: Locate OpenSpec
+The plugin SHALL use the OpenSpec path given in the settings and, if empty, the first one it finds in the `PATH` and in the usual install folders. It SHALL reject an executable located inside the repository.
 
-#### Scenario: OpenSpec instalado fuera del PATH de Orca
-- **WHEN** Orca se abre desde el Finder y `openspec` está en `/opt/homebrew/bin`
-- **THEN** el plugin lo encuentra sin que la persona configure nada
+#### Scenario: OpenSpec installed outside Orca's PATH
+- **WHEN** Orca is opened from the Finder and `openspec` is in `/opt/homebrew/bin`
+- **THEN** the plugin finds it without the person configuring anything
 
-#### Scenario: OpenSpec no instalado
-- **WHEN** no se encuentra ningún ejecutable válido
-- **THEN** el panel indica cómo instalarlo y ofrece volver a comprobar
+#### Scenario: OpenSpec not installed
+- **WHEN** no valid executable is found
+- **THEN** the panel says how to install it and offers to check again
 
-#### Scenario: Ejecutable dentro del repositorio
-- **WHEN** el único `openspec` disponible, una vez resueltos los enlaces simbólicos, está dentro del repositorio
-- **THEN** el plugin no lo ejecuta y explica el motivo
+#### Scenario: Executable inside the repository
+- **WHEN** the only `openspec` available, once symlinks are resolved, is inside the repository
+- **THEN** the plugin does not run it and explains why
 
-### Requirement: Compatibilidad por comportamiento
-El plugin SHALL decidir si admite una versión de OpenSpec `2.0.0` o posterior comprobando que sus respuestas contienen los campos que usa, y no por un tope de versión. SHALL rechazar las versiones anteriores a `2.0.0`.
+### Requirement: Compatibility by behavior
+The plugin SHALL decide whether it supports an OpenSpec version `2.0.0` or later by checking that its responses contain the fields it uses, and not by a version cap. It SHALL reject versions earlier than `2.0.0`.
 
-#### Scenario: Versión 2.x más nueva que las probadas
-- **WHEN** está instalada una versión 2.x posterior a la última probada y sus respuestas tienen los campos esperados
-- **THEN** todas las acciones funcionan, sin avisos
+#### Scenario: 2.x version newer than those tested
+- **WHEN** a 2.x version later than the last tested one is installed and its responses have the expected fields
+- **THEN** all actions work, without warnings
 
-#### Scenario: Versión mayor nueva que responde igual
-- **WHEN** está instalada la versión 3.0.0 y sus respuestas tienen los campos esperados
-- **THEN** las acciones funcionan y el panel avisa de que esa versión no se ha probado
+#### Scenario: New major version that responds the same
+- **WHEN** version 3.0.0 is installed and its responses have the expected fields
+- **THEN** the actions work and the panel warns that this version has not been tested
 
-#### Scenario: Respuesta incompatible
-- **WHEN** falta un campo que el plugin necesita
-- **THEN** se desactivan las acciones que dependen de él y el panel muestra la versión, el comando y el campo que falta
+#### Scenario: Incompatible response
+- **WHEN** a field the plugin needs is missing
+- **THEN** the actions that depend on it are disabled and the panel shows the version, the command and the missing field
 
-#### Scenario: Versión 1.x
-- **WHEN** está instalada la versión 1.6.0
-- **THEN** el panel pide actualizar OpenSpec y muestra el comando
+#### Scenario: 1.x version
+- **WHEN** version 1.6.0 is installed
+- **THEN** the panel asks to update OpenSpec and shows the command
 
-### Requirement: Configuraciones no admitidas
-Antes de ejecutar cualquier comando de OpenSpec sobre un proyecto, el plugin SHALL comprobar su configuración y SHALL detenerse si declara `presets`, `store` o un esquema distinto del `spec-driven` que incluye OpenSpec, o si no puede interpretarla con seguridad.
+### Requirement: Unsupported configurations
+Before running any OpenSpec command on a project, the plugin SHALL check its configuration and SHALL stop if it declares `presets`, `store` or a schema other than the `spec-driven` one OpenSpec ships, or if it cannot interpret it safely.
 
-#### Scenario: Proyecto con presets
-- **WHEN** `openspec/config.yaml` declara `presets`
-- **THEN** el plugin no ejecuta OpenSpec en ese proyecto y explica que los presets pueden descargar contenido remoto y no se admiten
+#### Scenario: Project with presets
+- **WHEN** `openspec/config.yaml` declares `presets`
+- **THEN** the plugin does not run OpenSpec in that project and explains that presets can download remote content and are not supported
 
-#### Scenario: Configuración modificada después
-- **WHEN** un cambio de rama añade `presets` a un proyecto que el plugin ya había admitido
-- **THEN** el plugin no ejecuta ningún otro comando de OpenSpec en él
+#### Scenario: Configuration modified later
+- **WHEN** a branch switch adds `presets` to a project the plugin had already admitted
+- **THEN** the plugin runs no other OpenSpec command in it
 
-#### Scenario: Esquema suplantado
-- **WHEN** el repositorio define su propio `openspec/schemas/spec-driven`
-- **THEN** el plugin desactiva sus acciones en ese proyecto y explica el motivo
+#### Scenario: Overridden schema
+- **WHEN** the repository defines its own `openspec/schemas/spec-driven`
+- **THEN** the plugin disables its actions in that project and explains why
 
-#### Scenario: Configuración ilegible
-- **WHEN** `openspec/config.yaml` usa una sintaxis que el plugin no interpreta con seguridad
-- **THEN** el plugin no ejecuta OpenSpec y nombra el archivo y la línea
+#### Scenario: Unreadable configuration
+- **WHEN** `openspec/config.yaml` uses a syntax the plugin cannot interpret safely
+- **THEN** the plugin does not run OpenSpec and names the file and the line
 
-### Requirement: Cambios sin especificaciones
-El plugin SHALL admitir los cambios que declaran no modificar especificaciones con `skip_specs: true`.
+### Requirement: Changes without specs
+The plugin SHALL support changes that declare they do not modify specs with `skip_specs: true`.
 
-#### Scenario: Refactorización sin cambios de comportamiento
-- **WHEN** un cambio declara `skip_specs: true` y tiene propuesta, diseño y tareas
-- **THEN** se puede revisar, aprobar, implementar y archivar como los demás
+#### Scenario: Refactoring without behavior changes
+- **WHEN** a change declares `skip_specs: true` and has a proposal, design and tasks
+- **THEN** it can be reviewed, approved, implemented and archived like the others
 
-### Requirement: Espacios de trabajo admitidos
-El plugin SHALL ofrecer acciones solo en repositorios Git locales, en macOS y Linux, y SHALL explicar en el panel por qué no las ofrece en los demás.
+### Requirement: Supported workspaces
+The plugin SHALL offer actions only in local Git repositories, on macOS and Linux, and SHALL explain in the panel why it does not offer them elsewhere.
 
-#### Scenario: Espacio de trabajo por SSH
-- **WHEN** el espacio de trabajo enfocado está en un servidor SSH
-- **THEN** el panel indica que solo se admiten espacios locales y no ejecuta ningún comando
+#### Scenario: SSH workspace
+- **WHEN** the focused workspace is on an SSH server
+- **THEN** the panel says that only local workspaces are supported and runs no command
 
 #### Scenario: Windows
-- **WHEN** Orca se ejecuta en Windows
-- **THEN** el panel indica que solo se admiten macOS y Linux y no ejecuta ningún comando
+- **WHEN** Orca runs on Windows
+- **THEN** the panel says that only macOS and Linux are supported and runs no command
 
-#### Scenario: Repositorio sin OpenSpec
-- **WHEN** el repositorio local no tiene carpeta `openspec/`
-- **THEN** el panel ofrece abrir una terminal con `openspec init` y no crea nada por su cuenta
+#### Scenario: Repository without OpenSpec
+- **WHEN** the local repository has no `openspec/` folder
+- **THEN** the panel offers to open a terminal with `openspec init` and creates nothing on its own

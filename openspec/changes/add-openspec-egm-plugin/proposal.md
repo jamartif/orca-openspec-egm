@@ -2,43 +2,43 @@
 
 ## Why
 
-El catálogo de Orca ya tiene seis plugins que muestran o lanzan cambios de OpenSpec, pero ninguno revisa el plan antes de programarlo. EGM (Elephant-Goldfish Model, de Google) hace esa revisión con agentes sin contexto previo, pero su versión publicada (0.2.0) se detiene con OpenSpec 2.x solo porque fija un tope de versión (`< 2.0.0`). Este plugin une las dos cosas dentro de Orca: el plan se redacta, se revisa con revisores frescos, lo aprueba una persona y después se implementa, se archiva y se compara con el código.
+Orca's catalog already has six plugins that show or launch OpenSpec changes, but none reviews the plan before it is coded. EGM (Google's Elephant-Goldfish Model) does that review with agents that have no prior context, but its published version (0.2.0) stops with OpenSpec 2.x only because it sets a version cap (`< 2.0.0`). This plugin joins the two inside Orca: the plan is drafted, reviewed by fresh reviewers and approved by a person, and then implemented, archived and compared with the code.
 
-La incompatibilidad es solo ese tope. Con el tope ampliado a `< 3.0.0`, los 11 tests de formato de EGM, que ejecutan la CLI real, pasan con OpenSpec 2.4.2 y 2.5.0.
+The incompatibility is only that cap. With the cap raised to `< 3.0.0`, EGM's 11 format tests, which run the real CLI, pass with OpenSpec 2.4.2 and 2.5.0.
 
 ## What Changes
 
-- Nuevo plugin de Orca con un panel en la barra lateral derecha y un elemento en la barra de estado. El panel sigue al espacio de trabajo enfocado, y está en español o inglés según el idioma de Orca.
-- Comprobación de OpenSpec por comportamiento y no por número de versión: el plugin funciona con cualquier 2.x que responda como espera, y con versiones mayores avisa en vez de bloquear.
-- Creación de cambios con un agente visible de Orca (el «Elephant») que sigue la guía de redacción de EGM, incluida en el plugin y adaptada a OpenSpec 2.x. No hace falta instalar EGM.
-- Revisión Goldfish ejecutada por el propio plugin: procesos sin terminal y de solo lectura que devuelven hallazgos con cita literal comprobada.
-- Elección de agente, modelo y esfuerzo para cada fase (redactar, corregir, revisar, implementar y comparar), con la opción de cambiarlos en una ejecución concreta.
-- Decisión humana de cada hallazgo y aprobación ligada al contenido exacto del plan: si el plan cambia, la aprobación deja de valer.
-- Implementación con un agente visible, archivado con la CLI de OpenSpec y comparación entre especificaciones y código (drift).
+- New Orca plugin with a panel in the right sidebar and a status bar item. The panel follows the focused workspace and is in Spanish or English depending on Orca's language.
+- OpenSpec is checked by behavior, not by version number: the plugin works with any 2.x that responds as expected, and with later major versions it warns instead of blocking.
+- Changes are created with a visible Orca agent (the "Elephant") that follows EGM's drafting guide, bundled with the plugin and adapted to OpenSpec 2.x. EGM does not need to be installed.
+- Goldfish review run by the plugin itself: processes without a terminal and with read-only access that return findings with a checked literal quote.
+- Choice of agent, model and effort for each phase (draft, fix, review, implement and compare), with the option to change them for a single run.
+- Human decision on each finding, and an approval tied to the exact content of the plan: if the plan changes, the approval is no longer valid.
+- Implementation with a visible agent, archiving with the OpenSpec CLI and comparison between specs and code (drift).
 
-Fuera de esta versión: pull requests, tareas de Jira o Azure DevOps, Windows, espacios de trabajo por SSH o WSL, esquemas de OpenSpec distintos de `spec-driven`, `presets` y `stores`, y revisión del código implementado más allá del drift.
+Out of scope for this version: pull requests, Jira or Azure DevOps tasks, Windows, SSH or WSL workspaces, OpenSpec schemas other than `spec-driven`, `presets` and `stores`, and reviewing the implemented code beyond drift.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `openspec-compat`: detección de OpenSpec, comprobación de que responde como el plugin espera y protecciones ante configuraciones no admitidas.
-- `change-tracking`: lista de cambios del espacio de trabajo, su etapa y su siguiente acción.
-- `elephant-sessions`: agentes visibles que redactan, corrigen e implementan un cambio.
-- `model-selection`: agente, modelo y esfuerzo de cada fase.
-- `goldfish-review`: rondas de revisión con revisores aislados, comprobaciones automáticas y hallazgos verificables.
-- `plan-approval`: decisión sobre los hallazgos y aprobación del plan ligada a su contenido.
-- `change-archiving`: archivado de un cambio terminado.
-- `spec-drift`: comparación entre las especificaciones y el código.
+- `openspec-compat`: detecting OpenSpec, checking that it responds as the plugin expects, and guarding against unsupported configurations.
+- `change-tracking`: list of the workspace's changes, their stage and their next action.
+- `elephant-sessions`: visible agents that draft, fix and implement a change.
+- `model-selection`: agent, model and effort for each phase.
+- `goldfish-review`: review rounds with isolated reviewers, automatic checks and verifiable findings.
+- `plan-approval`: decisions on findings and plan approval tied to its content.
+- `change-archiving`: archiving a finished change.
+- `spec-drift`: comparison between the specs and the code.
 
 ### Modified Capabilities
 
-Ninguna. El repositorio no tiene especificaciones previas.
+None. The repository has no previous specs.
 
 ## Impact
 
-- **Repositorio**: hoy solo tiene un README y un icono. Se añaden el manifiesto `orca-plugin.json`, el código en `src/`, los textos de EGM en `vendor/egm/` y la integración continua.
-- **Dependencias en ejecución**: Orca 1.4.326 o posterior, Git, OpenSpec 2.x y Claude Code con sesión iniciada. Codex es opcional y se activa solo si supera la prueba de aislamiento.
-- **Permisos que pedirá a la persona**: leer y abrir espacios de trabajo, leer el estado de los agentes, lanzar agentes, escribir en terminales, mostrar notificaciones, y almacenamiento y ajustes propios. Al ser `trusted-worker`, el plugin se ejecuta con el acceso de su usuario.
-- **Datos y coste**: cada fase usa el proveedor y la cuota del agente elegido para ella. Las revisiones envían el plan y, en algunos casos, código del proyecto a ese proveedor.
-- **Licencias**: EGM es Apache-2.0. Se incluyen su licencia y un aviso de los archivos modificados.
+- **Repository**: today it only has a README and an icon. This adds the `orca-plugin.json` manifest, the code in `src/`, EGM's texts in `vendor/egm/` and continuous integration.
+- **Runtime dependencies**: Orca 1.4.326 or later, Git, OpenSpec 2.x and a signed-in Claude Code. Codex is optional and only enabled if it passes the isolation test.
+- **Permissions requested from the person**: read and open workspaces, read agent status, launch agents, write to terminals, show notifications, and its own storage and settings. As a `trusted-worker`, the plugin runs with its user's access.
+- **Data and cost**: each phase uses the provider and quota of the agent chosen for it. Reviews send the plan and, in some cases, project code to that provider.
+- **Licenses**: EGM is Apache-2.0. Its license and a notice of the modified files are included.

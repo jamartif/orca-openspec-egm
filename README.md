@@ -4,159 +4,158 @@
 
 Created in [T3 Code](https://t3.codes).
 
-## Qué hace
+## What it does
 
-**OpenSpec EGM** es un plugin de Orca que reúne OpenSpec y el método Elephant-Goldfish de EGM en un panel de la barra lateral derecha: un agente visible (el Elephant) redacta, corrige e implementa el cambio, unos revisores aislados (los Goldfish) revisan el plan y una persona decide los hallazgos, aprueba, archiva y puede comparar las especificaciones con el código. No hace falta instalar EGM: el plugin incluye una copia adaptada y parcheada de EGM en `vendor/egm/`. Tampoco instala dependencias npm en tiempo de ejecución ni crea commits.
+**OpenSpec EGM** is an Orca plugin that brings OpenSpec and EGM's Elephant-Goldfish method together in one right-sidebar panel. A visible agent (the Elephant) drafts, fixes and implements the change, isolated reviewers (the Goldfish) review the plan, and a person decides on the findings, approves, archives and can compare the specs with the code. You don't need to install EGM: the plugin ships an adapted, patched copy in `vendor/egm/`. It has no npm runtime dependencies and never creates commits.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/capturas/cambios-dark.png"><img src="docs/capturas/cambios-light.png" width="200" alt="Lista de cambios"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/capturas/detalle-dark.png"><img src="docs/capturas/detalle-light.png" width="200" alt="Detalle de un cambio con hallazgos"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/capturas/especificaciones-dark.png"><img src="docs/capturas/especificaciones-light.png" width="200" alt="Comparación con el código"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/capturas/modelos-dark.png"><img src="docs/capturas/modelos-light.png" width="200" alt="Modelos por fase"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/changes-dark.png"><img src="docs/screenshots/changes-light.png" width="200" alt="List of changes"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/detail-dark.png"><img src="docs/screenshots/detail-light.png" width="200" alt="Change detail with findings"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/specs-dark.png"><img src="docs/screenshots/specs-light.png" width="200" alt="Comparison with the code"></picture>
 
-Las tres primeras muestran datos de ejemplo en inglés; el panel usa el español si Orca está en español.
+The screenshots show sample data. The panel is in Spanish when Orca is in Spanish, and in English otherwise.
 
-## Requisitos
+## Requirements
 
-| Requisito | Detalle |
+| Requirement | Details |
 | --- | --- |
-| Orca | 1.4.326 o posterior (`engines.orca: ">=1.4.326"` en `orca-plugin.json`). |
-| Node.js | 22.20.0 o posterior (`engines.node: ">=22.20.0"` en `package.json`). |
-| OpenSpec | 2.0.0 o posterior. Las versiones 1.x se rechazan; las 3.x funcionan con un aviso de que no se han probado. Probado con 2.4.2 y 2.5.0. |
-| Git | Necesario: el plugin trabaja solo en repositorios Git y usa Git para listar archivos, leer la carpeta de Git y comparar con el código. |
-| Claude | CLI de Claude Code con sesión iniciada, para las revisiones y comparaciones. El plugin repite su prueba de aislamiento con cada versión de la CLI; probado con 2.1.358. |
-| Codex (opcional) | Se puede elegir Codex para redactar, corregir e implementar si está instalado en Orca. No se admite como revisor (ver [Límites](#límites)). |
-| Sistema | macOS y Linux. Windows no está admitido. |
-| Espacio de trabajo | Solo repositorios Git locales. No se admiten espacios remotos (SSH) ni de WSL. |
+| Orca | 1.4.326 or later (`engines.orca: ">=1.4.326"` in `orca-plugin.json`). |
+| Node.js | 22.20.0 or later (`engines.node: ">=22.20.0"` in `package.json`). |
+| OpenSpec | 2.0.0 or later. 1.x versions are rejected; 3.x versions work with a warning that they are untested. Tested with 2.4.2 and 2.5.0. |
+| Git | Required: the plugin only works in Git repositories and uses Git to list files, find the Git directory and compare with the code. |
+| Claude | A signed-in Claude Code CLI, for reviews and comparisons. The plugin repeats its isolation test for each CLI version; tested with 2.1.358. |
+| Codex (optional) | You can choose Codex to draft, fix and implement if it is installed in Orca. It is not admitted as a reviewer (see [Limits](#limits)). |
+| System | macOS and Linux. Windows is not supported. |
+| Workspace | Local Git repositories only. Remote (SSH) and WSL workspaces are not supported. |
 
-Los ajustes del plugin (en Ajustes de plugins de Orca) permiten fijar `openspecPath`, `claudePath` y `codexPath` como rutas absolutas. Si se dejan vacíos, se detectan en el `PATH` y en las carpetas habituales de instalación (`~/.local/bin`, `~/.claude/local`, `~/.npm-global/bin`, `~/.volta/bin`, `~/.bun/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `/home/linuxbrew/.linuxbrew/bin` y la última versión de `~/.nvm/versions/node/*/bin`). Un ejecutable de OpenSpec situado dentro del repositorio se rechaza.
+The plugin settings (in Orca's plugin settings) let you set `openspecPath`, `claudePath` and `codexPath` as absolute paths. When empty, they are detected in the `PATH` and in the usual install folders (`~/.local/bin`, `~/.claude/local`, `~/.npm-global/bin`, `~/.volta/bin`, `~/.bun/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `/home/linuxbrew/.linuxbrew/bin` and the latest version in `~/.nvm/versions/node/*/bin`). An OpenSpec executable inside the repository is rejected.
 
-## Instalación
+## Installation
 
 ```sh
 orca plugin install jamartif/orca-openspec-egm
 ```
 
-Orca muestra los accesos y una huella; repite el comando con `--approve <huella>`. El repositorio es privado: Git necesita tener acceso a él.
+Orca shows the access the plugin asks for and a fingerprint; run the command again with `--approve <fingerprint>`.
 
-## Instalación en desarrollo
+## Development install
 
-1. Instala los requisitos anteriores y clona este repositorio.
-2. Opcional: ejecuta `npm install` en la carpeta del plugin. Solo instala dependencias de desarrollo (`typescript` y `@types/node`) para comprobar tipos; el plugin no tiene dependencias npm de ejecución y Orca carga los archivos `.ts` sin compilar.
-3. Carga el plugin como plugin de desarrollo:
+1. Install the requirements above and clone this repository.
+2. Optional: run `npm install` in the plugin folder. It only installs development dependencies (`typescript` and `@types/node`) for type checking; the plugin has no npm runtime dependencies and Orca loads the `.ts` files without a build.
+3. Load it as a development plugin:
 
    ```sh
    orca plugin dev load .
    ```
 
-   La primera vez Orca muestra la lista de accesos que pide el plugin y una huella (`approval_required`); la carpeta queda cargada pero no se ejecuta nada. Repite con la huella que imprime:
+   The first time, Orca shows the access the plugin asks for and a fingerprint (`approval_required`); the folder is loaded but nothing runs. Repeat with the fingerprint it prints:
 
    ```sh
-   orca plugin dev load . --approve <huella>
+   orca plugin dev load . --approve <fingerprint>
    ```
 
-   Después de aprobarla, los cambios de código de la carpeta se cargan sin volver a preguntar. Si el plugin pide más accesos, Orca exige aprobar una huella nueva.
-4. El panel **OpenSpec EGM** aparece en la barra lateral derecha de Orca. También se añade el elemento de barra de estado **pending-decisions**, que cuenta los cambios en **Por decidir** o **Por aprobar**. El panel sigue al espacio de trabajo enfocado y está en español o inglés según el idioma de Orca (cualquier idioma distinto del español usa inglés).
+   Once approved, code changes in the folder load without asking again. If the plugin asks for more access, Orca requires approval of a new fingerprint.
+4. The **OpenSpec EGM** panel appears in Orca's right sidebar. A **pending-decisions** status bar item is added too; it counts the changes in **To decide** or **To approve**. The panel follows the focused workspace.
 
-## Permisos
+## Permissions
 
-El plugin es `trusted-worker`: su código se ejecuta en un proceso Node propio con el acceso de tu usuario a la máquina. Además, pide estos permisos a Orca:
+The plugin is a `trusted-worker`: its code runs in its own Node process with your user's access to the machine. It also asks Orca for these permissions:
 
-| Permiso | Para qué lo usa el plugin (llamadas reales) |
+| Permission | What the plugin uses it for (actual calls) |
 | --- | --- |
-| `workspace:read` | Leer el espacio enfocado y la lista de espacios (`workspace.readContext`, `workspace.list`), saber su ruta y recibir `workspace.changed`; así muestra y vigila el proyecto correcto. |
-| `workspace:write` | Abrir archivos del plan en el editor de Orca (`editor.open`) y enfocar la terminal de un agente (`terminal.focus`). |
-| `agent:read` | Consultar los agentes del espacio (`agents.list`) y recibir `agent.status.changed`, para saber si el redactor o el implementador están trabajando y detectar encargos fallidos. |
-| `agent:launch` | Lanzar los agentes visibles (el Elephant) con `orca agent launch` para crear, redactar, corregir e implementar, y recibir su terminal. Se pide aunque la CLI no lo exija, para que se vea que el plugin lanza agentes. |
-| `terminal:send` | Abrir una terminal con `openspec init` cuando falta `openspec/` (`terminal.create`) y escribir el encargo en la terminal de un agente existente (`terminal.sendText`). |
-| `notifications:show` | Mostrar una notificación de escritorio cuando termina una ronda de revisión o una comparación con el código. |
-| `storage:own` | Guardar en el almacenamiento propio del plugin los perfiles por fase, el idioma conocido, el resultado de la prueba de aislamiento de revisores y la lista de procesos en marcha. |
-| `settings:own` | Leer los ajustes propios `openspecPath`, `claudePath` y `codexPath`, y reaccionar cuando cambias. |
+| `workspace:read` | Read the focused workspace and the workspace list (`workspace.readContext`, `workspace.list`), find its path and receive `workspace.changed`, so it shows and watches the right project. |
+| `workspace:write` | Open plan files in Orca's editor (`editor.open`) and focus an agent's terminal (`terminal.focus`). |
+| `agent:read` | Read the workspace's agents (`agents.list`) and receive `agent.status.changed`, to know whether the drafter or implementer is working and to detect failed jobs. |
+| `agent:launch` | Launch the visible agents (the Elephant) with `orca agent launch` to create, draft, fix and implement, and get their terminal. It is requested even though the CLI does not require it, to make it clear that the plugin launches agents. |
+| `terminal:send` | Open a terminal with `openspec init` when `openspec/` is missing (`terminal.create`) and type the job into an existing agent's terminal (`terminal.sendText`). |
+| `notifications:show` | Show a desktop notification when a review round or a comparison with the code finishes. |
+| `storage:own` | Keep the per-phase profiles, the known language, the reviewer isolation test result and the list of running processes in the plugin's own storage. |
+| `settings:own` | Read its own `openspecPath`, `claudePath` and `codexPath` settings and react when they change. |
 
-## Ciclo de uso
+## Workflow
 
-El panel tiene tres pestañas: **Cambios**, **Especificaciones** y **Modelos**. Las etapas que muestra para cada cambio son **Redacción**, **Por revisar**, **Revisando**, **Por decidir**, **Por corregir**, **Por aprobar**, **Aprobado**, **Implementando** y **Listo para archivar**. Toda acción principal es un único botón; si un agente del cambio está trabajando, la acción principal pasa a ser **Ir a la terminal**.
+The panel has three tabs: **Changes**, **Specs** and **Models**. The stages shown for each change are **Drafting**, **To review**, **Reviewing**, **To decide**, **To fix**, **To approve**, **Approved**, **Implementing** and **Ready to archive**. Each main action is a single button; while an agent of the change is working, the main action becomes **Go to terminal**.
 
-1. **Crear el cambio.** En **Cambios**, pulsa **Nuevo cambio**. Escribe **Nombre** (kebab-case, por ejemplo `add-login`; no puede ser `archive` ni repetir un cambio activo), **¿Qué quieres conseguir?** y, si quieres, cambia el **Perfil de redacción** solo para esta vez. Pulsa **Crear cambio**. Se abre un agente visible de Orca que sigue la guía de redacción de EGM incluida en el plugin, redacta los artefactos y pide aprobación en cada uno. Si el proyecto no tiene `openspec/`, el panel ofrece **Abrir terminal con openspec init**; no crea nada por su cuenta.
-2. **Redactar.** El agente escribe `proposal.md`, `design.md`, `tasks.md` y `specs/**/spec.md` (o `skip_specs: true` en `.openspec.yaml` si el cambio no modifica especificaciones). Si el plan está incompleto o la redacción se interrumpió, la etapa es **Redacción** y el botón **Continuar la redacción** retoma el trabajo; si el redactor no está disponible, abre un agente nuevo. Un cambio solo admite un encargo a la vez. Cuando el plan está completo, pasa a **Por revisar**; si alguien edita archivos fuera del plugin, la etapa y el progreso se actualizan en 5 segundos o menos sin recargar.
-3. **Revisar.** En **Por revisar**, pulsa **Revisar** y elige **Modo de revisión**: **Rápida · 2 revisores** (comprensión y crítica de diseño) o **Completa · 8 revisores** (todas las etapas de EGM aplicables a OpenSpec). Antes de empezar ves cuántos revisores se ejecutarán y con qué CLI, modelo y esfuerzo; pulsa **Iniciar revisión**. La ronda incluye comprobaciones automáticas (validación de OpenSpec, correspondencia entre capacidades de la propuesta y especificaciones, requisitos vigentes que se modifican, eliminan o renombran, que haya al menos una tarea y aviso si otro cambio toca la misma capacidad). Los revisores van en orden de EGM, como máximo tres a la vez; ves el progreso, puedes **Cancelar ronda** y **Continuar ronda** si queda incompleta o interrumpida. Si el plan cambia durante la ronda, la ronda termina sobre la copia original y sus hallazgos se marcan como de una **Versión anterior del plan**. El panel muestra también la **Convergencia**: dos rondas **Completa** limpias seguidas indican que el plan converge, y tras cinco rondas sin converger sugiere replantearlo; muestra el uso y el coste informados por la CLI.
-4. **Decidir hallazgos.** En **Por decidir**, pulsa **Ver los hallazgos**. Se agrupan en **Pendientes**, **Aceptados**, **Descartados** y **No verificados**, con gravedad **Bloqueante**, **Importante** o **Menor**, archivo, **Cita**, problema y **Propuesta**. Las citas se comprueban contra el plan: una cita inventada aparece como **No verificado** y no cuenta para la etapa ni para aprobar, salvo que la aceptes. Puedes **Aceptar** o **Descartar** cada hallazgo y **Deshacer** mientras el plan no cambie. Descartar un bloqueante o importante exige **Motivo del descarte**. Los bloqueantes de las comprobaciones automáticas no se pueden descartar: se aceptan automáticamente y pasan al encargo de corrección. Un descarte se conserva si el mismo revisor repite la misma cita del mismo archivo con igual o menor gravedad; un hallazgo aceptado sigue por corregir mientras su cita permanezca en el plan o, si se aceptó sin cita verificada, hasta que se descarte o el mismo revisor deje de señalarlo.
-5. **Corregir.** En **Por corregir**, pulsa **Corregir**. Los hallazgos aceptados y los bloqueantes automáticos se escriben en el registro local y se envían al agente que redactó el cambio si su terminal sigue disponible, ha terminado su turno y usa el perfil de Corrector; si no, el panel avisa de que se abrirá un agente nuevo, que no conoce la conversación anterior, y le pasa los hallazgos aceptados y las rutas del plan. El encargo limita las ediciones a los artefactos del cambio. No se puede corregir mientras hay una ronda en curso; si otro agente del cambio está trabajando, el panel ofrece **Ir a la terminal**. Cuando la corrección cambia el texto señalado, la versión nueva queda **Por revisar**.
-6. **Aprobar.** En **Por aprobar**, pulsa **Aprobar**. Hace falta un plan completo, sin hallazgos verificados pendientes ni aceptados sin corregir, sin bloqueantes automáticos y con la validación de OpenSpec correcta. Si nadie ha revisado la versión actual, el panel avisa **Nadie ha revisado esta versión. ¿Aprobar sin revisar?** y pide confirmar con **Aprobar sin revisar**. La aprobación vale solo para el contenido exacto del plan aprobado: marcar o desmarcar tareas no la invalida, pero editar el plan sí (el panel dice qué archivos cambiaron en **Desde la aprobación** y **Desde la última revisión**). Lanzar otra ronda o cambiar una decisión sobre un plan aprobado retira la aprobación con aviso previo.
-7. **Implementar.** En **Aprobado**, pulsa **Implementar**. Se abre un agente visible nuevo, distinto del redactor, que sigue `openspec instructions apply --change <cambio> --json`, implementa las tareas pendientes y las marca en `tasks.md`. No crea commits ni archiva. Mientras trabaja, la etapa es **Implementando**; si se interrumpe, **Continuar la implementación** retoma las tareas sin marcar con un agente nuevo. Si el plan cambió después de aprobar, no se lanza ningún agente y el panel pide revisar o aprobar la versión actual. Si hay tareas marcadas sin aprobación vigente, el panel avisa **Se está implementando sin aprobación vigente.**
-8. **Comparar con el código (opcional, recomendado antes de archivar).** En **Especificaciones**, elige capacidades y pulsa **Comparar con el código**: se ejecuta un revisor por capacidad con el mismo aislamiento que las revisiones. En el detalle de un cambio implementado también puedes comparar sus especificaciones. Cada capacidad muestra **Sin comparar**, **Comparando…**, **Sin diferencias**, **No comparada** o sus diferencias con evidencia (**Falta en el código** o **Desviación**, prioridad, qué dice la especificación, qué hace el código, cita y acción sugerida). El resultado pasa a **Desactualizada** si cambian la especificación, el código o el commit. Puedes elegir diferencias y pulsar **Crear un cambio con las diferencias** y **Crear cambio** para que un agente redacte un cambio con ellas. No es obligatorio para archivar.
-9. **Archivar.** En **Listo para archivar**, pulsa **Archivar**. Solo se ofrece si están todas las tareas marcadas, la aprobación está vigente, la validación pasa, no hay bloqueantes automáticos, no hay ronda en marcha y ningún agente del cambio trabaja. La confirmación **¿Archivar «cambio»?** nombra las especificaciones que se modificarán y avisa de que se borrará el registro local de rondas, decisiones y aprobación; pulsa **Confirmar archivado**. El plugin ejecuta `openspec archive <cambio> --yes --json`, el cambio desaparece de la lista y muestra **Requisitos añadidos**, **Requisitos modificados**, **Requisitos eliminados** y **Requisitos renombrados** (o **Se archivó sin desglose.**). No crea commits.
+1. **Create the change.** In **Changes**, press **New change**. Fill in **Name** (kebab-case, such as `add-login`; it can't be `archive` or repeat an active change) and **What do you want to achieve?**, and optionally change the **Drafting profile** for this run only. Press **Create change**. A visible Orca agent opens, follows the EGM drafting guide shipped with the plugin, writes the artifacts and asks for approval on each one. If the project has no `openspec/`, the panel offers **Open terminal with openspec init**; it creates nothing on its own.
+2. **Draft.** The agent writes `proposal.md`, `design.md`, `tasks.md` and `specs/**/spec.md` (or `skip_specs: true` in `.openspec.yaml` if the change does not modify specs). If the plan is incomplete or drafting was interrupted, the stage is **Drafting** and **Continue drafting** resumes the work; if the drafter is not available, it opens a new agent. A change takes one job at a time. When the plan is complete it moves to **To review**. If someone edits files outside the plugin, the stage and progress update within 5 seconds, without reloading.
+3. **Review.** In **To review**, press **Review** and choose the **Review mode**: **Quick · 2 reviewers** (comprehension and design critique) or **Full · 8 reviewers** (every EGM stage that applies to OpenSpec). Before starting you see how many reviewers will run and with which CLI, model and effort; press **Start review**. The round includes automatic checks (OpenSpec validation, match between the proposal's capabilities and its specs, existing requirements that are modified, removed or renamed, at least one task, and a notice if another change touches the same capability). Reviewers run in EGM order, at most three at a time; you see the progress and can **Cancel round**, or **Resume round** if it is incomplete or interrupted. If the plan changes during the round, the round finishes on the original copy and its findings are marked as from an **Earlier version of the plan**. The panel also shows **Convergence**: two clean **Full** rounds in a row mean the plan converges, and after five rounds without converging it suggests rethinking it. It shows the usage and cost reported by the CLI.
+4. **Decide on findings.** In **To decide**, press **View findings**. They are grouped into **Pending**, **Accepted**, **Dismissed** and **Not verified**, with a severity (**Blocker**, **Major** or **Minor**), file, **Quote**, problem and **Suggestion**. Quotes are checked against the plan: an invented quote appears as **Not verified** and does not count for the stage or the approval unless you accept it. You can **Accept** or **Dismiss** each finding and **Undo** while the plan does not change. Dismissing a blocker or major finding requires a **Dismissal reason**. Blockers from the automatic checks can't be dismissed: they are accepted automatically and go into the fix job. A dismissal is kept if the same reviewer repeats the same quote from the same file with equal or lower severity. An accepted finding stays to be fixed while its quote remains in the plan or, if it was accepted without a verified quote, until it is dismissed or the same reviewer stops raising it.
+5. **Fix.** In **To fix**, press **Fix**. The accepted findings and automatic blockers are written to the local registry and sent to the agent that drafted the change, if its terminal is still available, it has finished its turn and it uses the Fix profile. Otherwise the panel warns that a new agent will open, which does not know the earlier conversation, and gives it the accepted findings and the plan paths. The job limits edits to the change's artifacts. You can't fix while a round is running; if another agent of the change is working, the panel offers **Go to terminal**. When the fix changes the quoted text, the new version becomes **To review**.
+6. **Approve.** In **To approve**, press **Approve**. It needs a complete plan with no verified findings pending, no accepted findings left to fix, no automatic blockers and a passing OpenSpec validation. If nobody has reviewed the current version, the panel warns **No one has reviewed this version. Approve without review?** and asks you to confirm with **Approve unreviewed**. The approval only covers the exact content of the approved plan: checking or unchecking tasks does not invalidate it, but editing the plan does (the panel says which files changed under **Since approval** and **Since the last review**). Starting another round or changing a decision on an approved plan withdraws the approval, after a warning.
+7. **Implement.** In **Approved**, press **Implement**. A new visible agent opens, separate from the drafter. It follows `openspec instructions apply --change <change> --json`, implements the pending tasks and checks them off in `tasks.md`. It does not commit or archive. While it works the stage is **Implementing**; if it is interrupted, **Continue implementing** resumes the unchecked tasks with a new agent. If the plan changed after approval, no agent is launched and the panel asks you to review or approve the current version. If tasks are checked without a current approval, the panel warns **Work is being implemented without a current approval.**
+8. **Compare with the code (optional, recommended before archiving).** In **Specs**, choose capabilities and press **Compare with the code**: one reviewer runs per capability, with the same isolation as reviews. You can also compare an implemented change's specs from its detail view. Each capability shows **Not compared**, **Comparing…**, **No differences** or its differences with evidence (**Missing in code** or **Deviation**, priority, what the spec says, what the code does, quote and suggested action). The result becomes **Outdated** if the spec, the code or the commit changes. You can select differences and press **Create a change from the differences** and **Create change** to have an agent draft a change with them. This is not required for archiving.
+9. **Archive.** In **Ready to archive**, press **Archive**. It is only offered when all tasks are checked, the approval is current, validation passes, there are no automatic blockers, no round is running and no agent of the change is working. The confirmation **Archive “change”?** names the specs that will change and warns that the local record of rounds, decisions and approval will be deleted; press **Confirm archive**. The plugin runs `openspec archive <change> --yes --json`, the change leaves the list and the panel shows **Requirements added**, **Requirements modified**, **Requirements removed** and **Requirements renamed** (or **Archived without a breakdown.**). It does not commit.
 
-## Modelos por fase
+## Models per phase
 
-En la pestaña **Modelos** eliges **Agente**, **Modelo** y **Esfuerzo** para cada fase; la elección se guarda en el almacenamiento del plugin y se aplica a todos los proyectos. Un perfil vacío de modelo o esfuerzo significa el valor por defecto de la CLI.
+In the **Models** tab you choose the **Agent**, **Model** and **Effort** for each phase. The choice is kept in the plugin's storage and applies to every project. An empty model or effort means the CLI default.
 
-| Fase | Se usa en | Valor por defecto |
+| Phase | Used in | Default |
 | --- | --- | --- |
-| **Redactar** | Crear y continuar la redacción | Claude, modelo y esfuerzo por defecto de la CLI |
-| **Corregir** | Corregir hallazgos | Igual que **Redactar** (si no se cambia, hereda la elección guardada de Redactar) |
-| **Revisar** | Ronda de revisión | Claude con `sonnet`, esfuerzo por defecto |
-| **Implementar** | Implementar el cambio | Claude, modelo y esfuerzo por defecto de la CLI |
-| **Comparar** | Comparar especificaciones con el código | Igual que **Revisar** (Claude con `sonnet`, esfuerzo por defecto) |
+| **Draft** | Create a change and continue drafting | Claude, with the CLI's default model and effort |
+| **Fix** | Fix findings | Same as **Draft** (inherits the saved Draft choice unless you change it) |
+| **Review** | Review round | Claude with `sonnet`, default effort |
+| **Implement** | Implement the change | Claude, with the CLI's default model and effort |
+| **Compare** | Compare specs with the code | Same as **Review** (Claude with `sonnet`, default effort) |
 
-Las opciones de agente, modelo y esfuerzo salen de los agentes instalados que Orca informa (`orca agent installed --json` y `orca agent models --agent <agente> --json`). Si un modelo no informa de niveles de esfuerzo, no se ofrece selector de esfuerzo; si Orca no puede listar modelos, se puede escribir un identificador a mano. **Revisar** y **Comparar** solo ofrecen CLI revisoras admitidas (en esta versión, solo Claude; Codex aparece como no disponible). Un agente guardado que ya no está instalado o un modelo retirado no se sustituyen: el panel avisa y no lanza nada hasta que elijas otro.
+The agent, model and effort options come from the installed agents Orca reports (`orca agent installed --json` and `orca agent models --agent <agent> --json`). If a model reports no effort levels, no effort selector is shown; if Orca can't list models, you can type an id. **Review** and **Compare** only offer admitted reviewer CLIs (in this version, only Claude; Codex appears as unavailable). A saved agent that is no longer installed or a retired model is never replaced: the panel tells you and launches nothing until you choose another.
 
-Antes de lanzar una acción, el panel muestra el perfil que se usará junto al botón. Con **Cambiar para esta vez** (título **Solo para esta ejecución**) puedes cambiar agente, modelo o esfuerzo solo para esa ejecución sin modificar lo guardado; **Usar el guardado** lo revierte. Una ronda fija su perfil al empezar: **Continuar ronda** usa el mismo aunque hayas cambiado el guardado. Cada ronda, comparación y encargo guarda y muestra con qué agente, modelo y esfuerzo se hizo.
+Before you launch an action, the panel shows the profile it will use next to the button. **Change for this run** (titled **This run only**) lets you change the agent, model or effort for that run without touching what is saved; **Use saved** reverts it. A round fixes its profile when it starts: **Resume round** uses the same one even if you changed the saved choice. Each round, comparison and job stores and shows the agent, model and effort it used.
 
-## Datos que salen del equipo
+## Data that leaves your machine
 
-- **Redactar, corregir e implementar.** Son agentes visibles de Orca: el plugin les envía la descripción del cambio, rutas del espacio y del plugin, los hallazgos aceptados (al corregir) o las diferencias elegidas (al crear desde una comparación), y el agente lee y escribe el espacio de trabajo con los permisos normales de su CLI. El contenido que lee o escribe sale hacia el proveedor del agente elegido (por ejemplo, Claude o Codex) según la configuración de esa CLI. Al lanzar un agente en una carpeta nueva, Orca la marca como de confianza en la configuración de Claude o Codex, igual que si la abrieras a mano.
-- **Revisar y comparar.** El proceso del plugin ejecuta Claude (`claude -p --restricted`) como revisor aislado y le envía, por la entrada estándar, las instrucciones del revisor de EGM y su estándar, el alcance, una copia de trabajo y el formato JSON de salida. Se envía a Claude el contenido de esa copia: en una revisión, el revisor de comprensión recibe solo el plan y las especificaciones vigentes que toca (sin código) y el resto recibe la copia del repositorio según su alcance (plan, especificaciones y código); en una comparación, la especificación y la copia con código. Claude usa la sesión iniciada en la CLI; no se le pasan claves de API por variable de entorno, ni credenciales de Bedrock o Vertex, ni proxy (el entorno se reduce a unas pocas variables básicas).
-- **Qué queda fuera de la copia de revisión.** Se copian solo archivos que Git conoce o no ignora (`git ls-files --cached --others --exclude-standard`) y se excluyen: nombres habituales de secretos (`.env*`, `*.pem`, `*.key`, `*.p12`, `id_rsa*`, `id_ed25519*`, `credentials*.json`, `.npmrc`, `.netrc`), enlaces simbólicos, archivos de más de 5 MB e instrucciones y configuración de agentes (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`, `.agents/`, `.mcp.json`). El plan y las especificaciones vigentes que toca el cambio se copian siempre de forma explícita, aunque Git los ignore. Los revisores no reciben tu conversación, skills, servidores MCP ni ajustes de Claude, y trabajan sin escribir, sin red y sin leer fuera de la copia. Un secreto con un nombre no habitual o dentro de un archivo versionado sí puede acabar en la copia y enviarse.
-- **Dónde se guarda lo local.** Las rondas, decisiones, aprobaciones, encargos, sesiones y comparaciones se guardan en `<carpeta de Git>/orca-openspec-egm/v1/` (la que devuelve `git rev-parse --absolute-git-dir`), por separado para cada árbol de trabajo; no está versionado, no aparece en `git status` y se borra con el árbol. Al archivar se borra el registro de ese cambio. Un archivo ilegible se conserva como `.damaged`. En el almacenamiento propio de Orca se guardan los perfiles por fase, el idioma, el resultado de la prueba de aislamiento y la lista de procesos en marcha. Las copias temporales se crean fuera del repositorio y se borran al terminar (y al arrancar tras un cierre forzado).
-- **Nada se confirma ni se envía a Git.** El plugin no crea commits, ramas, PRs ni hace push. El agente de implementación no crea commits ni archiva; el archivado lo hace el plugin con la CLI de OpenSpec, que modifica el árbol de trabajo pero no confirma. Las llamadas a OpenSpec van con `OPENSPEC_TELEMETRY=0`.
+- **Draft, fix and implement.** These are visible Orca agents. The plugin sends them the change description, workspace and plugin paths, the accepted findings (when fixing) or the selected differences (when creating from a comparison), and the agent reads and writes the workspace with its CLI's normal permissions. What it reads or writes goes to the provider of the chosen agent (for example, Claude or Codex) according to that CLI's configuration. When launching an agent in a new folder, Orca marks the folder as trusted in Claude's or Codex's configuration, just as if you had opened it by hand.
+- **Review and compare.** The plugin's process runs Claude (`claude -p --restricted`) as an isolated reviewer and sends it, over standard input, the EGM reviewer's instructions and standard, the scope, a working copy and the output JSON format. The content of that copy is sent to Claude. In a review, the comprehension reviewer only gets the plan and the current specs it touches (no code), and the others get the repository copy for their scope (plan, specs and code); in a comparison, the spec and the copy with code. Claude uses the session signed in to the CLI; it is not given API keys through environment variables, Bedrock or Vertex credentials, or a proxy (the environment is reduced to a few basic variables).
+- **What stays out of the review copy.** Only files Git knows or does not ignore are copied (`git ls-files --cached --others --exclude-standard`), excluding common secret names (`.env*`, `*.pem`, `*.key`, `*.p12`, `id_rsa*`, `id_ed25519*`, `credentials*.json`, `.npmrc`, `.netrc`), symlinks, files over 5 MB, and agent instructions and configuration (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`, `.agents/`, `.mcp.json`). The plan and the current specs the change touches are always copied explicitly, even if Git ignores them. Reviewers do not get your conversation, skills, MCP servers or Claude settings, and they work without writing, without network and without reading outside the copy. A secret with an unusual name, or inside a versioned file, can still end up in the copy and be sent.
+- **Where local data is kept.** Rounds, decisions, approvals, jobs, sessions and comparisons are stored in `<Git directory>/orca-openspec-egm/v1/` (the one `git rev-parse --absolute-git-dir` returns), separately for each worktree. It is not versioned, does not appear in `git status` and is deleted with the worktree. Archiving a change deletes its record. An unreadable file is kept as `.damaged`. Orca's plugin storage holds the per-phase profiles, the language, the isolation test result and the list of running processes. Temporary copies are created outside the repository and deleted at the end (and at startup after a forced shutdown).
+- **Nothing is committed or pushed.** The plugin does not create commits, branches or PRs, and does not push. The implementing agent does not commit or archive; the plugin archives with the OpenSpec CLI, which changes the worktree but does not commit. OpenSpec is called with `OPENSPEC_TELEMETRY=0`.
 
-## Límites
+## Limits
 
-- **Codex no está disponible como revisor.** En la prueba de aislamiento con Codex real (`codex-cli 0.179.0`, `gpt-6-luna`), el modelo se negó a ejecutar los intentos que la prueba necesita observar, así que el plugin no puede demostrar que está confinado. Por eso solo se revisa con Claude. Sí se puede elegir Codex para redactar, corregir e implementar.
-- Solo macOS y Linux, y solo repositorios Git locales: no se admiten Windows, espacios SSH/remotos ni WSL.
-- Solo el esquema `spec-driven` de OpenSpec. El plugin se detiene (sin ejecutar OpenSpec en ese proyecto) si la configuración declara `presets`, `store` o un `preset` en el cambio, si usa otro esquema o un almacén externo (`root.source` distinto de `nearest`/`implicit`), si el repositorio suplanta las plantillas del esquema o si la configuración es ilegible o ambigua. La configuración se vuelve a comprobar antes de cada comando.
-- El plugin rechaza OpenSpec 1.x; con 3.x avisa de que no se ha probado. Si una versión no devuelve los campos que el plugin necesita, desactiva las acciones que dependen de ellos y explica cuál falta.
-- Para revisar o comparar, el repositorio no puede superar 50 000 archivos ni 1 GB. Los archivos de más de 5 MB quedan fuera de la copia; si un archivo del plan o una especificación necesaria supera ese tamaño, o falta, la ronda no empieza. No se siguen enlaces simbólicos.
-- Como máximo tres revisores a la vez en todo el plugin, aunque haya varias rondas o comparaciones. Cada revisor tiene un tiempo máximo de 10 minutos y se mata su grupo de procesos al agotarlo o al cancelar. Un revisor que agota el tiempo, da una respuesta no válida o falla por una causa pasajera se reintenta una vez; sin sesión, sin cuota o con un modelo no disponible no se reintenta y se detienen los revisores que quedan en cola. Una ronda incompleta o interrumpida se puede continuar si el plan no cambió.
-- Las llamadas a OpenSpec, Git y Orca tienen 30 segundos y 10 MB de salida como máximo; la vigilancia de `openspec/` limita a cuatro procesos de OpenSpec a la vez.
-- Los revisores necesitan la sesión iniciada en la CLI de Claude; no se admiten claves de API por variable, Bedrock, Vertex ni proxy, y los revisores ignoran tus ajustes, skills y servidores MCP.
-- El plugin no impide implementar dos cambios a la vez en el mismo espacio de trabajo, y sus agentes podrían pisarse. Usa un espacio de trabajo por cambio.
-- Un cambio solo admite un encargo activo: no se revisa mientras el redactor trabaja, no se corrige durante una ronda, no se corrige mientras el implementador trabaja y no se implementa sin aprobación vigente. La aprobación se ata al contenido exacto del plan: editarlo la invalida, y lanzar otra ronda o cambiar una decisión sobre un plan aprobado la retira.
-- El archivado exige todas las tareas marcadas, aprobación vigente, validación correcta, sin bloqueantes automáticos, sin ronda en marcha y sin agentes trabajando. Después borra el registro local de ese cambio. No crea commits.
-- Fuera de esta versión: pull requests, Jira, Azure DevOps, `presets`, `stores`, esquemas distintos de `spec-driven` y revisar el código implementado más allá de la comparación con las especificaciones (drift). El plugin no instala EGM ni dependencias npm.
+- **Codex is not available as a reviewer.** In the isolation test with real Codex (`codex-cli 0.179.0`, `gpt-6-luna`), the model refused to run the attempts the test needs to observe, so the plugin can't prove it is confined. That is why only Claude reviews. You can still choose Codex to draft, fix and implement.
+- macOS and Linux only, and local Git repositories only: no Windows, SSH/remote workspaces or WSL.
+- OpenSpec's `spec-driven` schema only. The plugin stops (without running OpenSpec in that project) if the configuration declares `presets`, `store` or a `preset` in the change, if it uses another schema or an external store (`root.source` other than `nearest`/`implicit`), if the repository overrides the schema templates, or if the configuration is unreadable or ambiguous. The configuration is checked again before each command.
+- The plugin rejects OpenSpec 1.x; with 3.x it warns that it is untested. If a version does not return the fields the plugin needs, it disables the actions that depend on them and says which one is missing.
+- To review or compare, the repository can't exceed 50,000 files or 1 GB. Files over 5 MB are left out of the copy; if a plan file or a required spec exceeds that size or is missing, the round does not start. Symlinks are not followed.
+- At most three reviewers run at a time across the whole plugin, even with several rounds or comparisons. Each reviewer has 10 minutes; its process group is killed on timeout or cancellation. A reviewer that times out, gives an invalid response or fails for a transient cause is retried once; with no session, no quota or an unavailable model it is not retried, and the reviewers still queued are stopped. An incomplete or interrupted round can be resumed if the plan has not changed.
+- Calls to OpenSpec, Git and Orca are limited to 30 seconds and 10 MB of output; watching `openspec/` runs at most four OpenSpec processes at a time.
+- Reviewers need the session signed in to the Claude CLI; API keys through variables, Bedrock, Vertex and proxies are not supported, and reviewers ignore your settings, skills and MCP servers.
+- The plugin does not stop you from implementing two changes at once in the same workspace, and their agents could overwrite each other. Use one workspace per change.
+- A change takes one active job: no review while the drafter works, no fix during a round or while the implementer works, and no implementation without a current approval. The approval is tied to the exact content of the plan: editing it invalidates it, and starting another round or changing a decision on an approved plan withdraws it.
+- Archiving requires all tasks checked, a current approval, passing validation, no automatic blockers, no running round and no working agents. It then deletes that change's local record. It does not commit.
+- Out of scope for this version: pull requests, Jira, Azure DevOps, `presets`, `stores`, schemas other than `spec-driven`, and reviewing the implemented code beyond comparing it with the specs (drift). The plugin does not install EGM or npm dependencies.
 
-## Duración y uso
+## Duration and usage
 
-Medido el 29 de diciembre de 2026 con Claude Code 2.1.358 y `sonnet`, sobre el plan de este mismo plugin (un plan largo). El coste es el que informa la CLI; con una suscripción se descuenta de tu cuota.
+Measured on 29 December 2026 with Claude Code 2.1.358 and `sonnet`, on this plugin's own plan (a long one, written in Spanish at the time). The cost is the one the CLI reports; with a subscription it counts against your quota.
 
-| Prueba | Revisores | Duración | Tokens de entrada | Tokens de salida | Coste informado |
+| Test | Reviewers | Duration | Input tokens | Output tokens | Reported cost |
 | --- | --- | --- | --- | --- | --- |
-| Revisión **Rápida** | 2 | 1 min 11 s | 135 699 | 21 155 | 0,61 USD |
-| Revisión **Completa** | 8 | 2 min 19 s | 714 665 | 58 778 | 2,01 USD |
+| **Quick** review | 2 | 1 min 11 s | 135,699 | 21,155 | 0.61 USD |
+| **Full** review | 8 | 2 min 19 s | 714,665 | 58,778 | 2.01 USD |
 
-Es una sola ejecución de cada modo: un plan más corto o un repositorio mayor darán otros valores. La prueba de aislamiento tardó 6 segundos, y comparar tres capacidades de un repositorio muy pequeño, 7 segundos.
+This is a single run of each mode: a shorter plan or a larger repository will give other values. The isolation test took 6 seconds, and comparing three capabilities of a very small repository took 7 seconds.
 
-## Desarrollo
+## Development
 
-No hay paso de compilación: Orca transpila TypeScript al cargar y `src/core/` usa TypeScript que Node 22 ejecuta directamente. `npm install` solo hace falta para los tipos y las dependencias de desarrollo (`typescript` y `@types/node`).
+There is no build step: Orca transpiles TypeScript on load, and `src/core/` uses TypeScript that Node 22 runs directly. `npm install` is only needed for the types and development dependencies (`typescript` and `@types/node`).
 
-| Comando | Qué hace |
+| Command | What it does |
 | --- | --- |
-| `npm test` | Ejecuta las pruebas de `src/core/` con `node --test "test/core/**/*.test.ts"`. La prueba de CLI real de OpenSpec usa `OPENSPEC_BIN` o la CLI del `PATH`. |
-| `npm run typecheck` | Comprueba `src/core/` y `test/core/` sin Orca (`tsc --noEmit -p tsconfig.core.json`). |
-| `npm run typecheck:orca` | Genera los tipos de Orca (`orca plugin types .`) y comprueba todo el plugin con `tsc --noEmit -p tsconfig.json`; necesita Orca instalado. |
-| `orca plugin validate .` | Valida el manifiesto `orca-plugin.json` y muestra los accesos que pide. |
-| `orca plugin test .` | Ejecuta las pruebas del plugin que usan Orca (`test/orca/**/*.test.{ts,tsx}`), además de las de `test/core/`. |
-| `orca plugin check .` | Valida el plugin y renderiza los escenarios del panel de `src/panel.check.ts` para comprobar que dibujan. |
+| `npm test` | Runs the `src/core/` tests with `node --test "test/core/**/*.test.ts"`. The real OpenSpec CLI test uses `OPENSPEC_BIN` or the CLI in the `PATH`. |
+| `npm run typecheck` | Checks `src/core/` and `test/core/` without Orca (`tsc --noEmit -p tsconfig.core.json`). |
+| `npm run typecheck:orca` | Generates Orca's types (`orca plugin types .`) and checks the whole plugin with `tsc --noEmit -p tsconfig.json`; needs Orca installed. |
+| `orca plugin validate .` | Validates the `orca-plugin.json` manifest and shows the access it asks for. |
+| `orca plugin test .` | Runs the plugin tests that use Orca (`test/orca/**/*.test.{ts,tsx}`) as well as those in `test/core/`. |
+| `orca plugin check .` | Validates the plugin and renders the panel scenarios in `src/panel.check.ts` to check that they draw. |
 
-Si cambias el código del proceso del plugin (`src/worker.ts` y lo que importa) con el plugin cargado, ejecuta `orca plugin restart local.openspec-egm`: en las pruebas, la recarga automática dejó en marcha el código anterior.
+If you change the plugin's process code (`src/worker.ts` and what it imports) while the plugin is loaded, run `orca plugin restart local.openspec-egm`: in testing, automatic reload left the previous code running.
 
-También se puede comprobar que la copia incluida de EGM coincide con su parche:
+You can also check that the bundled copy of EGM matches its patch:
 
 ```sh
 node scripts/vendor-egm.mjs --check
 ```
 
-## Licencia y atribución de EGM
+## License and EGM attribution
 
-El plugin está bajo licencia Apache-2.0 (ver `LICENSE`). Incluye una copia adaptada de **Elephant-Goldfish Model (EGM)** de Google (`https://github.com/google/elephant-goldfish-model`), en el commit `b3f67f34b64fa86fee6fb5998915a2f1fb5cb496`, también bajo Apache-2.0 (`vendor/egm/LICENSE`). Los archivos de EGM incluidos en `vendor/egm/` están modificados por `vendor/egm.patch`; el origen, el commit y los archivos modificados constan en `vendor/egm/NOTICE`. `prompts/drift.md` está adaptado de `skills/egm-drift-report/SKILL.md` del mismo commit. `scripts/vendor-egm.mjs` copia y parchea esa copia.
+The plugin is licensed under Apache-2.0 (see `LICENSE`). It includes an adapted copy of Google's **Elephant-Goldfish Model (EGM)** (`https://github.com/google/elephant-goldfish-model`), at commit `b3f67f34b64fa86fee6fb5998915a2f1fb5cb496`, also under Apache-2.0 (`vendor/egm/LICENSE`). The EGM files in `vendor/egm/` are modified by `vendor/egm.patch`; the origin, commit and modified files are listed in `vendor/egm/NOTICE`. `prompts/drift.md` is adapted from `skills/egm-drift-report/SKILL.md` at the same commit. `scripts/vendor-egm.mjs` copies and patches that copy.

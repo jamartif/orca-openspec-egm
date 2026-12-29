@@ -2,32 +2,32 @@
 
 ## Purpose
 
-Cierra un cambio terminado incorporando sus especificaciones a las vigentes, solo cuando el trabajo aprobado está completo.
+Closes a finished change by merging its specs into the current ones, only when the approved work is complete.
 
 ## ADDED Requirements
 
-### Requirement: Condiciones para archivar
-El plugin SHALL ofrecer archivar cuando todas las tareas están marcadas, la aprobación está vigente y las comprobaciones automáticas, repetidas en ese momento, no dan bloqueantes.
+### Requirement: Conditions for archiving
+The plugin SHALL offer archiving when all tasks are checked, the approval is current and the automatic checks, repeated at that moment, give no blockers.
 
-#### Scenario: Tareas pendientes
-- **WHEN** queda una tarea sin marcar
-- **THEN** no se puede archivar desde el plugin y el panel indica cuántas quedan
+#### Scenario: Pending tasks
+- **WHEN** a task is still unchecked
+- **THEN** the change cannot be archived from the plugin and the panel says how many are left
 
-#### Scenario: Sin comparación con el código
-- **WHEN** el cambio cumple las condiciones y no se ha comparado con el código
-- **THEN** el panel recomienda hacerlo antes, sin impedir archivar
+#### Scenario: Not compared with the code
+- **WHEN** the change meets the conditions and has not been compared with the code
+- **THEN** the panel recommends doing so first, without preventing archiving
 
-### Requirement: Archivar con confirmación
-El plugin SHALL pedir confirmación nombrando el cambio y las especificaciones que se modificarán, y SHALL archivar con la CLI de OpenSpec. SHALL NOT crear commits. Tras archivar, SHALL borrar el registro local de rondas, decisiones y aprobación de ese cambio, y SHALL decirlo en la confirmación.
+### Requirement: Archive with confirmation
+The plugin SHALL ask for confirmation naming the change and the specs that will be modified, and SHALL archive with the OpenSpec CLI. It SHALL NOT create commits. After archiving, it SHALL delete that change's local record of rounds, decisions and approval, and SHALL say so in the confirmation.
 
-#### Scenario: Archivado correcto
-- **WHEN** la persona confirma
-- **THEN** el cambio desaparece de la lista y el panel muestra cuántos requisitos se añadieron, modificaron, eliminaron y renombraron
+#### Scenario: Successful archive
+- **WHEN** the person confirms
+- **THEN** the change leaves the list and the panel shows how many requirements were added, modified, removed and renamed
 
-#### Scenario: OpenSpec rechaza el archivado
-- **WHEN** la CLI devuelve un error
-- **THEN** el panel muestra su mensaje y el cambio sigue activo
+#### Scenario: OpenSpec rejects the archive
+- **WHEN** the CLI returns an error
+- **THEN** the panel shows its message and the change stays active
 
-#### Scenario: Agente trabajando
-- **WHEN** un agente lanzado por el plugin sigue trabajando en el cambio
-- **THEN** no se puede archivar hasta que termine
+#### Scenario: Agent working
+- **WHEN** an agent launched by the plugin is still working on the change
+- **THEN** the change cannot be archived until it finishes
