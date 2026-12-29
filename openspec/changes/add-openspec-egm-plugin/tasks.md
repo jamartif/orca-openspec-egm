@@ -9,7 +9,7 @@ Cada grupo deja el plugin utilizable hasta ese punto. Los tests de `src/core/` v
 - [x] 1.3 Crear `src/core/guards.ts`: lectura de claves de primer nivel de la configuración según D3; verificar con tests `presets`, `store`, esquema distinto, `preset` en `.openspec.yaml`, sintaxis dudosa, `.yml`, configuración ausente, sistema Windows y configuración modificada tras una primera comprobación correcta. El origen del esquema se comprueba en 1.4.
 - [x] 1.4 Crear `src/core/contracts.ts` y `src/core/openspec.ts`: localización, versión y comandos de D3; verificar con respuestas guardadas de 2.4.2 y 2.5.0 en `test/fixtures/openspec/`, un campo ausente, una versión 1.x, una 3.x, un esquema `spec-driven` suplantado, un ejecutable dentro del repositorio y un `PATH` mínimo sin Node.
 - [x] 1.5 Añadir `test/core/openspec-real.test.ts`, que recorre crear, validar, consultar y archivar un cambio, y otro con `skip_specs: true`, en un repositorio temporal con la CLI real de `OPENSPEC_BIN` o, si está vacía, la del `PATH`. Sin CLI se omite con un aviso, salvo en la integración continua, donde falla; verificar que pasa con 2.4.2 y con 2.5.0.
-- [ ] 1.6 Crear `.github/workflows/ci.yml` con tipos, tests y la prueba real en paralelo para 2.4.2 y la última 2.x, en macOS y Linux; verificar que termina bien en una rama.
+- [x] 1.6 Crear `.github/workflows/ci.yml` con tipos, tests y la prueba real en paralelo para 2.4.2 y la última 2.x, en macOS y Linux; verificar que termina bien en una rama.
 
 ## 2. Panel con los cambios y sus etapas
 
@@ -67,7 +67,7 @@ Cada grupo deja el plugin utilizable hasta ese punto. Los tests de `src/core/` v
 
 - [x] 8.1 Crear `src/core/reviewers/codex.ts` a partir del perfil de `harness-openspec`; verificar con una CLI falsa y ejecutando cinco veces la prueba de aislamiento con Codex real. Si alguna falla, dejar Codex desactivado, documentarlo en el README y dar la tarea por terminada.
 - [x] 8.2 Completar el README con el ciclo de uso, los datos que salen del equipo, los límites y las capturas; verificar que cada afirmación corresponde a un escenario de las especificaciones.
-- [ ] 8.3 Ejecutar juntos `npm test`, `npm run typecheck`, `npm run typecheck:orca`, `orca plugin validate .`, `orca plugin test .` y `orca plugin check .`, e instalar el plugin desde la URL de Git en un perfil de Orca sin el plugin; verificar que carga y muestra los cambios de este repositorio.
+- [x] 8.3 Ejecutar juntos `npm test`, `npm run typecheck`, `npm run typecheck:orca`, `orca plugin validate .`, `orca plugin test .` y `orca plugin check .`, e instalar el plugin desde la URL de Git en un perfil de Orca sin el plugin; verificar que carga y muestra los cambios de este repositorio.
 
 ## Workflow follow-up
 

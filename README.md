@@ -30,6 +30,14 @@ Las tres primeras muestran datos de ejemplo en inglés; el panel usa el español
 
 Los ajustes del plugin (en Ajustes de plugins de Orca) permiten fijar `openspecPath`, `claudePath` y `codexPath` como rutas absolutas. Si se dejan vacíos, se detectan en el `PATH` y en las carpetas habituales de instalación (`~/.local/bin`, `~/.claude/local`, `~/.npm-global/bin`, `~/.volta/bin`, `~/.bun/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `/home/linuxbrew/.linuxbrew/bin` y la última versión de `~/.nvm/versions/node/*/bin`). Un ejecutable de OpenSpec situado dentro del repositorio se rechaza.
 
+## Instalación
+
+```sh
+orca plugin install jamartif/orca-openspec-egm@openspec-egm-plugin
+```
+
+Orca muestra los accesos y una huella; repite el comando con `--approve <huella>`. El repositorio es privado: Git necesita tener acceso a él. Cuando la rama se fusione, basta con `jamartif/orca-openspec-egm`.
+
 ## Instalación en desarrollo
 
 1. Instala los requisitos anteriores y clona este repositorio.
