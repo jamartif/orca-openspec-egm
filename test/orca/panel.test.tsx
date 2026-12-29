@@ -1842,7 +1842,7 @@ test('Review and Compare only offer admitted CLIs and explain why others are exc
   assert.ok(view.find({ text: /Codex no está disponible como revisor.*outside_read/ }));
   assert.ok(
     view.find({
-      text: /OpenCode no está admitido como revisor: solo se admiten CLI revisoras con aislamiento comprobado\./,
+      text: /OpenCode no está admitido como revisor: solo se admiten CLI revisoras con aislamiento comprobado$/,
     }),
   );
   const agentOptions = selectOptions(view, 'Agente');
