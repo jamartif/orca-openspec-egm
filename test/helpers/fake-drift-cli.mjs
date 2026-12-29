@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { renameSync, writeFileSync } from 'node:fs';
 
 const args = process.argv.slice(2);
 
@@ -41,11 +41,14 @@ const model = argValue('--model');
 const stdin = await readStdin();
 const logMatch = /^FAKE_LOG=(.+)$/m.exec(stdin);
 if (logMatch) {
+  // Reviewers run at the same time and share this file: rename so it is never half written.
+  const partial = `${logMatch[1].trim()}.${process.pid}`;
   writeFileSync(
-    logMatch[1].trim(),
+    partial,
     JSON.stringify({ args, stdin, cwd: process.cwd() }, null, 2),
     'utf8',
   );
+  renameSync(partial, logMatch[1].trim());
 }
 
 if (model.startsWith('sleep|')) {
