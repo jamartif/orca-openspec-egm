@@ -28,7 +28,7 @@ Cada grupo deja el plugin utilizable hasta ese punto. Los tests de `src/core/` v
 - [x] 3.1 Crear `scripts/vendor-egm.mjs`, `vendor/egm.patch` y `vendor/egm/` con `LICENSE` y `NOTICE` según D2, con el commit indicado en D2; verificar que `node scripts/vendor-egm.mjs --check` no encuentra diferencias, que en `vendor/egm/` no queda ningún máximo de versión de OpenSpec (`< 2.0.0`, `(2, 0, 0)` como límite ni rechazos de `2.x`), que ni `egm-draft` ni el módulo de formato derivan a `egm-review` o recomiendan instalar 1.x, y que los enlaces y las rutas entre comillas a archivos de EGM existen, con la excepción de D2.
 - [x] 3.2 Añadir la comprobación de 3.1 a la integración continua; verificar que falla si se edita un archivo de `vendor/egm/` a mano.
 - [x] 3.3 Crear `src/sessions.ts` y `prompts/draft.md` con `change.create`, `change.draft`, la validación del nombre, el bloqueo de D7 y `session.json`; verificar con tests de nombre no válido o repetido, doble pulsación, agente recién lanzado que aún no aparece en la lista, encargo recién enviado a una terminal abierta, redacción retomada, perfil con y sin modelo, fallo de `orca agent launch` sin reintento, reinicio con el agente trabajando y encargo con la ruta de `openspecPath`.
-- [ ] 3.4 Añadir al panel el formulario de cambio nuevo y el acceso a la terminal del agente; verificar con tests del panel y creando un cambio real en un repositorio de prueba con OpenSpec 2.5.0 y sin EGM instalado.
+- [x] 3.4 Añadir al panel el formulario de cambio nuevo y el acceso a la terminal del agente; verificar con tests del panel y creando un cambio real en un repositorio de prueba con OpenSpec 2.5.0 y sin EGM instalado.
 
 ## 4. Revisión Goldfish
 

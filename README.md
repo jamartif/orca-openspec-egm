@@ -33,10 +33,10 @@ Los ajustes del plugin (en Ajustes de plugins de Orca) permiten fijar `openspecP
 ## Instalación
 
 ```sh
-orca plugin install jamartif/orca-openspec-egm@openspec-egm-plugin
+orca plugin install jamartif/orca-openspec-egm
 ```
 
-Orca muestra los accesos y una huella; repite el comando con `--approve <huella>`. El repositorio es privado: Git necesita tener acceso a él. Cuando la rama se fusione, basta con `jamartif/orca-openspec-egm`.
+Orca muestra los accesos y una huella; repite el comando con `--approve <huella>`. El repositorio es privado: Git necesita tener acceso a él.
 
 ## Instalación en desarrollo
 
