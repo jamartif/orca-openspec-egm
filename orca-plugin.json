@@ -6,6 +6,10 @@
   "version": "0.1.0",
   "description": "Draft OpenSpec changes with a visible agent, review the plan with isolated Goldfish reviewers, approve it, implement it and archive it.",
   "license": "Apache-2.0",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "The OpenSpec EGM panel listing three changes: one to decide, one approved and one being implemented"
+  },
   "engines": {
     "orca": ">=1.4.326"
   },
