@@ -1,0 +1,44 @@
+{
+  "changeName": "demo-change",
+  "changeDir": "/repo/openspec/changes/demo-change",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "/repo/openspec/changes/demo-change/proposal.md"
+    ],
+    "specs": [
+      "/repo/openspec/changes/demo-change/specs/demo/spec.md"
+    ],
+    "design": [
+      "/repo/openspec/changes/demo-change/design.md"
+    ],
+    "tasks": [
+      "/repo/openspec/changes/demo-change/tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 1,
+    "complete": 0,
+    "remaining": 1
+  },
+  "trackingFiles": [
+    "/repo/openspec/changes/demo-change/tasks.md"
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Do the work.",
+      "done": false,
+      "sourcePath": "/repo/openspec/changes/demo-change/tasks.md",
+      "line": 5
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Language: Spanish\nAll artifacts must be written in Spanish.\nKeep OpenSpec structural headings and SHALL/MUST keywords in English.\n",
+  "root": {
+    "path": "/repo",
+    "source": "nearest"
+  }
+}

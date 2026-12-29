@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "name": "skip-change",
+      "completedTasks": 0,
+      "totalTasks": 1,
+      "lastModified": "2026-12-29T11:27:14.774Z",
+      "status": "in-progress"
+    },
+    {
+      "name": "demo-change",
+      "completedTasks": 0,
+      "totalTasks": 1,
+      "lastModified": "2026-12-29T11:27:14.182Z",
+      "status": "in-progress"
+    }
+  ],
+  "root": {
+    "path": "/repo",
+    "source": "nearest"
+  }
+}

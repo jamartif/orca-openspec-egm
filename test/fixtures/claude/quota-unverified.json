@@ -1,0 +1,11 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": true,
+  "api_error_status": 429,
+  "api_error_type": "rate_limit_error",
+  "result": "You have reached your usage limit. Please try again later.",
+  "total_cost_usd": 0,
+  "modelUsage": {},
+  "permission_denials": []
+}

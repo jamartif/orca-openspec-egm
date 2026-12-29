@@ -1,0 +1,38 @@
+{
+  "changeName": "skip-change",
+  "changeDir": "/repo/openspec/changes/skip-change",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "/repo/openspec/changes/skip-change/proposal.md"
+    ],
+    "design": [
+      "/repo/openspec/changes/skip-change/design.md"
+    ],
+    "tasks": [
+      "/repo/openspec/changes/skip-change/tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 1,
+    "complete": 0,
+    "remaining": 1
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Clean up.",
+      "done": false,
+      "sourcePath": "/repo/openspec/changes/skip-change/tasks.md",
+      "line": 5
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Language: Spanish\nAll artifacts must be written in Spanish.\nKeep OpenSpec structural headings and SHALL/MUST keywords in English.\n",
+  "root": {
+    "path": "/repo",
+    "source": "nearest"
+  }
+}

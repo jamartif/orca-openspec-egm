@@ -1,0 +1,2 @@
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"not json"}}
+{"type":"turn.completed","usage":{"input_tokens":10,"output_tokens":2}}

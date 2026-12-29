@@ -1,0 +1,26 @@
+{
+  "extends": "./.orca/types/tsconfig.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "types": [
+      "node",
+      "orca",
+      "orca-host",
+      "orca-frame",
+      "orca-worker",
+      "orca-services",
+      "orca-testing"
+    ],
+    "typeRoots": [
+      ".orca/types",
+      "./node_modules/@types"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "test/orca/**/*.ts",
+    "test/orca/**/*.tsx",
+    "test/helpers/**/*.ts"
+  ]
+}

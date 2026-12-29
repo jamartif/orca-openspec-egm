@@ -1,0 +1,6 @@
+node_modules/
+*.tsbuildinfo
+.DS_Store
+coverage/
+# OpenSpec links these to .agents/skills; Orca refuses plugins that contain symlinks.
+.claude/skills/

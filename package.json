@@ -1,0 +1,19 @@
+{
+  "name": "orca-openspec-egm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/core/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.core.json",
+    "typecheck:orca": "orca plugin types . && tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.3"
+  }
+}

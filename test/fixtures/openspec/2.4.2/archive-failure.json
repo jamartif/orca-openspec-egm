@@ -1,0 +1,14 @@
+{
+  "archive": null,
+  "root": {
+    "path": "/repo",
+    "source": "nearest"
+  },
+  "status": [
+    {
+      "severity": "error",
+      "code": "archive_change_not_found",
+      "message": "Change 'missing-change' not found. Available changes: skip-change"
+    }
+  ]
+}

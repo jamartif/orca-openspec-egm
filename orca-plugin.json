@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "openspec-egm",
+  "name": "OpenSpec EGM",
+  "version": "0.1.0",
+  "description": "Draft OpenSpec changes with a visible agent, review the plan with isolated Goldfish reviewers, approve it, implement it and archive it.",
+  "license": "Apache-2.0",
+  "engines": {
+    "orca": ">=1.4.326"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "openspec-egm",
+        "title": "OpenSpec EGM",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "pending-decisions",
+        "icon": "file-text",
+        "tone": "warning",
+        "tooltip": "OpenSpec changes waiting for a decision"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "openspecPath",
+        "title": "OpenSpec executable",
+        "description": "Absolute path to the openspec CLI. Leave empty to detect it automatically.",
+        "type": "string",
+        "default": "",
+        "placeholder": "/opt/homebrew/bin/openspec"
+      },
+      {
+        "key": "claudePath",
+        "title": "Claude executable",
+        "description": "Absolute path to the claude CLI used by reviewers. Leave empty to detect it automatically.",
+        "type": "string",
+        "default": "",
+        "placeholder": "~/.local/bin/claude"
+      },
+      {
+        "key": "codexPath",
+        "title": "Codex executable",
+        "description": "Absolute path to the codex CLI used by reviewers. Leave empty to detect it automatically.",
+        "type": "string",
+        "default": "",
+        "placeholder": "~/.local/bin/codex"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" },
+    { "kind": "terminal:send" },
+    { "kind": "notifications:show" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" }
+  ]
+}

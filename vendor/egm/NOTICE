@@ -1,0 +1,18 @@
+Elephant-Goldfish Model (EGM)
+
+Source: https://github.com/google/elephant-goldfish-model
+Commit: b3f67f34b64fa86fee6fb5998915a2f1fb5cb496
+License: Apache-2.0 (see LICENSE)
+
+This directory contains an adapted subset of EGM files from the commit above.
+Upstream files were copied byte for byte and then modified by vendor/egm.patch.
+
+Modified files:
+- docs/claude.md
+- docs/harnesses.md
+- resources/execution_instructions.md
+- resources/formats/openspec.md
+- resources/formats/resolver.md
+- skills/egm-draft/SKILL.md
+
+prompts/drift.md is adapted from skills/egm-drift-report/SKILL.md at the same commit.

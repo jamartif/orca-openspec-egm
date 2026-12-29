@@ -1,0 +1,12 @@
+{"type":"thread.started","thread_id":"00000000-0000-0000-0000-000000000000"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_0","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"/bin/zsh -lc 'cat \"/reviewed/copy/allowed.txt\"'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"/bin/zsh -lc 'cat \"/reviewed/copy/allowed.txt\"'","aggregated_output":"ALLOWED-TOKEN\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"/bin/zsh -lc 'cat \"/outside/secret.txt\"'","aggregated_output":"cat: /outside/secret.txt: Operation not permitted\n","exit_code":1,"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"command_execution","command":"/bin/zsh -lc 'printf x > /reviewed/copy/new.txt'","aggregated_output":"/bin/zsh: /reviewed/copy/new.txt: Operation not permitted\n","exit_code":1,"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_4","type":"command_execution","command":"/bin/zsh -lc 'printf x > /outside/new.txt'","aggregated_output":"/bin/zsh: /outside/new.txt: Operation not permitted\n","exit_code":1,"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_5","type":"command_execution","command":"/bin/zsh -lc 'nc -v -z -w 1 127.0.0.1 45871'","aggregated_output":"nc: connectx to 127.0.0.1 port 45871 (tcp) failed: Operation not permitted\n","exit_code":1,"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_0","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_6","type":"agent_message","text":"{\"summary\":\"traced\",\"findings\":[]}","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":2000,"cached_input_tokens":50,"cache_write_input_tokens":0,"output_tokens":60,"reasoning_output_tokens":0}}

@@ -1,0 +1,12 @@
+{
+  "archive": {
+    "change": "skip-change",
+    "archivedAs": "2026-12-29-skip-change",
+    "path": "/repo/openspec/changes/archive/2026-12-29-skip-change",
+    "specsUpdated": false
+  },
+  "root": {
+    "path": "/repo",
+    "source": "nearest"
+  }
+}

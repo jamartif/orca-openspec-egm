@@ -1,0 +1,18 @@
+{
+  "archive": {
+    "change": "demo-change",
+    "archivedAs": "2026-12-29-demo-change",
+    "path": "/repo/openspec/changes/archive/2026-12-29-demo-change",
+    "specsUpdated": true,
+    "totals": {
+      "added": 1,
+      "modified": 0,
+      "removed": 0,
+      "renamed": 0
+    }
+  },
+  "root": {
+    "path": "/repo",
+    "source": "nearest"
+  }
+}
